@@ -2009,7 +2009,7 @@
         }
       }
       if (!response.ok) {
-        throw new Error(result?.message || result?.error || "Supabase request failed.");
+        throw new Error((result && result.message) || (result && result.error) || "Supabase request failed.");
       }
       return result;
     }
@@ -2355,8 +2355,8 @@
 
       try {
         const result = await callSupabaseRpc("delete_accounts_by_role", { p_role: role });
-        if (!result?.ok) {
-          showToast(result?.error || "Accounts could not be deleted.");
+        if (!result || !result.ok) {
+          showToast((result && result.error) || "Accounts could not be deleted.");
           return;
         }
       } catch (error) {
@@ -2382,8 +2382,8 @@
           p_role: "student",
           p_external_id: accountId
         });
-        if (!result?.ok) {
-          showToast(result?.error || "Student could not be deleted.");
+        if (!result || !result.ok) {
+          showToast((result && result.error) || "Student could not be deleted.");
           return;
         }
       } catch (error) {
@@ -2412,8 +2412,8 @@
 
       try {
         const result = await callSupabaseRpc("reset_school_portal_keep_admins");
-        if (!result?.ok) {
-          showToast(result?.error || "Portal could not be reset.");
+        if (!result || !result.ok) {
+          showToast((result && result.error) || "Portal could not be reset.");
           return;
         }
       } catch (error) {
@@ -2436,8 +2436,8 @@
       let clearedCount = 0;
       try {
         const result = await callSupabaseRpc("reset_marks_for_term", { p_term: selectedTerm });
-        if (!result?.ok) {
-          showToast(result?.error || "Term marks could not be reset.");
+        if (!result || !result.ok) {
+          showToast((result && result.error) || "Term marks could not be reset.");
           return;
         }
         clearedCount = result.deleted || 0;
@@ -2773,8 +2773,8 @@
               p_external_id: studentId.value.trim(),
               p_password: password.value
             });
-            if (!adminSignIn?.ok) {
-              showToast(adminSignIn?.error || "Incorrect admin password.");
+            if (!adminSignIn || !adminSignIn.ok) {
+              showToast((adminSignIn && adminSignIn.error) || "Incorrect admin password.");
               return;
             }
           } catch (error) {
@@ -2797,8 +2797,8 @@
           showToast(error.message);
           return;
         }
-        if (!account?.ok) {
-          showToast(account?.error || "Incorrect password.");
+        if (!account || !account.ok) {
+          showToast((account && account.error) || "Incorrect password.");
           return;
         }
         account.id = account.id || studentId.value.trim();
@@ -2834,8 +2834,8 @@
         showToast(error.message);
         return;
       }
-      if (!registration?.ok) {
-        showToast(registration?.error || "Registration failed.");
+      if (!registration || !registration.ok) {
+        showToast((registration && registration.error) || "Registration failed.");
         return;
       }
 
@@ -2900,8 +2900,8 @@
           p_mark: mark,
           p_entered_by: "teacher"
         });
-        if (!saved?.ok) {
-          showToast(saved?.error || "Mark could not be saved.");
+        if (!saved || !saved.ok) {
+          showToast((saved && saved.error) || "Mark could not be saved.");
           return;
         }
       } catch (error) {
@@ -3035,8 +3035,8 @@
             p_role: "teacher",
             p_external_id: button.dataset.accountId
           });
-          if (!result?.ok) {
-            showToast(result?.error || "Teacher could not be deleted.");
+          if (!result || !result.ok) {
+            showToast((result && result.error) || "Teacher could not be deleted.");
             return;
           }
         } catch (error) {
@@ -3059,8 +3059,8 @@
           p_external_id: button.dataset.accountId,
           p_status: status
         });
-        if (!result?.ok) {
-          showToast(result?.error || "Teacher status could not be updated.");
+        if (!result || !result.ok) {
+          showToast((result && result.error) || "Teacher status could not be updated.");
           return;
         }
       } catch (error) {
