@@ -326,6 +326,10 @@
       gap: 12px;
     }
 
+    #staffRoleChoices .intro-choice-grid {
+      gap: 24px;
+    }
+
     .intro-choice {
       min-height: 58px;
       border: 1px solid var(--border);
@@ -770,7 +774,7 @@
     .role-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 16px;
       margin: 22px 0 24px;
       padding: 5px;
       border-radius: 10px;
@@ -1535,7 +1539,7 @@
       .welcome-panel p { max-width: 310px; }
       .form-grid { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
-      .role-tabs { gap: 4px; }
+      .role-tabs { gap: 12px; }
       .role-tab { font-size: 11px; min-height: 42px; }
       .form-options { align-items: flex-start; }
       .toast { left: 14px; right: 14px; bottom: 14px; max-width: none; }
@@ -1987,16 +1991,77 @@
   <script>
     const SUPABASE_URL = "https://qoweplkzlnrkcorqbtmf.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_k5xS7ZKuNKBGGk0-2DS7fQ_eIwY7flc";
+    const PORTAL_API_URL = `${SUPABASE_URL}/functions/v1/portal-api`;
+    let currentAdminId = "";
+    let currentAdminPassword = "";
+    let currentTeacherId = "";
+    let currentTeacherPassword = "";
+    let currentStudentId = "";
+    let currentStudentPassword = "";
 
     async function callSupabaseRpc(functionName, params = {}) {
-      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${functionName}`, {
+      const actionMap = {
+        register_school_account: "register",
+        sign_in_school_account: "sign-in",
+        save_student_marks: "save-marks",
+        list_school_accounts: "list-accounts",
+        list_student_marks: "list-marks",
+        delete_school_account: "delete-account",
+        set_teacher_status: "set-teacher-status",
+        delete_accounts_by_role: "delete-role",
+        reset_marks_for_term: "reset-term",
+        reset_school_portal_keep_admins: "reset-portal",
+        change_admin_shared_password: "change-admin-password"
+      };
+      const action = actionMap[functionName];
+      if (!action) throw new Error("Unknown portal operation.");
+
+      if (action === "save-marks") {
+        params.teacherId = currentTeacherId;
+        params.teacherPassword = currentTeacherPassword;
+      } else if (action === "list-accounts") {
+        if (currentAdminId) {
+          params.role = "admin";
+          params.externalId = currentAdminId;
+          params.password = currentAdminPassword;
+        } else {
+          params.role = "teacher";
+          params.externalId = currentTeacherId;
+          params.password = currentTeacherPassword;
+        }
+      } else if (action === "list-marks") {
+        if (currentAdminId) {
+          params.role = "admin";
+          params.externalId = currentAdminId;
+          params.password = currentAdminPassword;
+        } else if (currentStudentId) {
+          params.role = "student";
+          params.externalId = currentStudentId;
+          params.password = currentStudentPassword;
+        } else {
+          params.role = "teacher";
+          params.externalId = currentTeacherId;
+          params.password = currentTeacherPassword;
+        }
+      } else if (
+        action === "delete-account" ||
+        action === "set-teacher-status" ||
+        action === "delete-role" ||
+        action === "reset-term" ||
+        action === "reset-portal" ||
+        action === "change-admin-password"
+      ) {
+        params.adminId = currentAdminId;
+        params.adminPassword = currentAdminPassword;
+      }
+
+      const response = await fetch(PORTAL_API_URL, {
         method: "POST",
         headers: {
           "apikey": SUPABASE_PUBLISHABLE_KEY,
-          "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
           "Content-Type": "application/json"
         },
-        body: JSON.stringify(params)
+        body: JSON.stringify({ action, params })
       });
 
       const text = await response.text();
@@ -2049,7 +2114,7 @@
         title: "Student Registration",
         subtitle: "Create a student account to begin enrollment",
         idLabel: "Student ID",
-        idPlaceholder: "e.g. SIL-2026-001",
+        idPlaceholder: "IG/F4/001",
         gradeLabel: "Class / Grade",
         button: "Create Student Account"
       },
@@ -2057,7 +2122,7 @@
         title: "Teacher Registration",
         subtitle: "Create a staff account for teaching services",
         idLabel: "Employee ID",
-        idPlaceholder: "e.g. STF-2026-024",
+        idPlaceholder: "IG/STF/001",
         gradeLabel: "Department",
         button: "Create Teacher Account"
       },
@@ -2162,6 +2227,12 @@
     }
 
     function returnToIntro() {
+      currentAdminId = "";
+      currentAdminPassword = "";
+      currentTeacherId = "";
+      currentTeacherPassword = "";
+      currentStudentId = "";
+      currentStudentPassword = "";
       portalShell.hidden = true;
       portalShell.classList.remove("student-only");
       tabs.forEach((tab) => { tab.hidden = true; });
@@ -2171,6 +2242,8 @@
 
     function exitStudentPortal() {
       form.reset();
+      currentStudentId = "";
+      currentStudentPassword = "";
       portalShell.hidden = true;
       portalShell.classList.remove("student-only");
       sidebar.classList.remove("nav-open");
@@ -2777,6 +2850,8 @@
               showToast(adminSignIn?.error || "Incorrect admin password.");
               return;
             }
+            currentAdminId = studentId.value.trim();
+            currentAdminPassword = password.value;
           } catch (error) {
             showToast(error.message);
             return;
@@ -2803,6 +2878,13 @@
         }
         account.id = account.id || studentId.value.trim();
         account.password = password.value;
+        if (activeRole === "student") {
+          currentStudentId = account.id;
+          currentStudentPassword = password.value;
+        } else if (activeRole === "teacher") {
+          currentTeacherId = account.id;
+          currentTeacherPassword = password.value;
+        }
 
         if (activeRole === "student") {
           openStudentReport(account);
@@ -2921,6 +3003,8 @@
     });
 
     document.getElementById("teacherLogoutBtn").addEventListener("click", () => {
+      currentTeacherId = "";
+      currentTeacherPassword = "";
       teacherPanel.hidden = true;
       formCard.hidden = false;
       hero.classList.remove("teacher-view");
@@ -2930,6 +3014,8 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentAdminId = "";
+      currentAdminPassword = "";
       adminPanel.hidden = true;
       formCard.hidden = false;
       hero.classList.remove("admin-view");
@@ -2939,6 +3025,8 @@
     });
 
     document.getElementById("studentLogoutBtn").addEventListener("click", () => {
+      currentStudentId = "";
+      currentStudentPassword = "";
       reportPanel.hidden = true;
       formCard.hidden = false;
       hero.classList.remove("student-view");
@@ -3002,10 +3090,15 @@
       confirmButton.textContent = "Verifying code...";
       try {
         const result = await postResetRequest("/api/reset/confirm", { code });
-        try {
-          localStorage.setItem(sharedPasswordKey, newPassword);
-        } catch {
-          showToast("The reset code was verified, but this browser could not save the new password.");
+        if (!result?.ok) {
+          showToast(result?.error || "The reset code could not be verified.");
+          return;
+        }
+        const changed = await callSupabaseRpc("change_admin_shared_password", {
+          p_new_password: newPassword
+        });
+        if (!changed?.ok) {
+          showToast(changed?.error || "The shared password could not be changed.");
           return;
         }
         adminPasswordResetForm.reset();
