@@ -31,6 +31,8 @@
     .intro-screen {
       min-height: 100vh;
       display: grid;
+      align-items: center;
+      justify-items: center;
       place-items: center;
       padding: 28px 18px;
       background:
@@ -97,6 +99,8 @@
       width: 32px;
       height: 32px;
       display: grid;
+      align-items: center;
+      justify-items: center;
       place-items: center;
       border-radius: 50%;
       background: var(--white);
@@ -141,6 +145,8 @@
       height: 58px;
       margin: 0 auto 15px;
       display: grid;
+      align-items: center;
+      justify-items: center;
       place-items: center;
       border: 3px solid #d7e9de;
       border-radius: 50%;
@@ -389,26 +395,9 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
       min-width: 0;
-      padding: 0 28px 0 0;
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
-      border-bottom: 0;
-    }
-
-    .crest {
-      width: 48px;
-      height: 48px;
-      flex: 0 0 48px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: var(--white);
-      color: var(--green-800);
-      border: 3px solid #d7e9de;
-      font-family: Georgia, serif;
-      font-size: 21px;
-      font-weight: 700;
+      padding: 0;
+      border: 0;
     }
 
     .brand-name {
@@ -417,7 +406,7 @@
       font-size: 15px;
       line-height: 1.3;
       letter-spacing: 0.2px;
-      white-space: normal;
+      white-space: nowrap;
       text-transform: uppercase;
     }
 
@@ -458,6 +447,8 @@
       background: rgba(255, 255, 255, 0.08);
       color: var(--white);
       cursor: pointer;
+      align-content: center;
+      justify-content: center;
       place-content: center;
       grid-gap: 4px;
       gap: 4px;
@@ -473,6 +464,7 @@
 
     .nav-item {
       appearance: none;
+      -webkit-appearance: none;
       border: 0;
       width: auto;
       padding: 12px 14px;
@@ -1266,6 +1258,48 @@
       margin-top: 18px;
     }
 
+    .student-lookup-status {
+      min-height: 36px;
+      margin: 0;
+      padding: 9px 10px;
+      border-left: 4px solid rgba(255, 255, 255, 0.45);
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.1);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .student-lookup-status.found { border-left-color: #8ad6aa; }
+    .student-lookup-status.error { border-left-color: #ff9a91; }
+
+    .student-suggestions {
+      max-height: 220px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .student-suggestion {
+      display: block;
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 12px;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      background: var(--white);
+      color: var(--green-900);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .student-suggestion:last-child { border-bottom: 0; }
+    .student-suggestion:hover,
+    .student-suggestion:focus { background: var(--green-100); }
+
     .marks-grid {
       grid-column: 1 / -1;
       display: grid;
@@ -1312,6 +1346,19 @@
       transform: translateY(0);
       opacity: 1;
     }
+
+    html.no-flex-gap .power-track { margin-right: 13px; }
+    html.no-flex-gap .intro-actions > * + * { margin-left: 9px; }
+    html.no-flex-gap .nav-item svg { margin-right: 11px; }
+    html.no-flex-gap .topbar-actions > * + * { margin-left: 20px; }
+    html.no-flex-gap .secure-dot { margin-right: 7px; }
+    html.no-flex-gap .eyebrow::before { margin-right: 8px; }
+    html.no-flex-gap .check span { margin-left: 8px; }
+    html.no-flex-gap .form-heading .step,
+    html.no-flex-gap .admin-header .logout-btn,
+    html.no-flex-gap .admin-performance > .field,
+    html.no-flex-gap .report-header > :last-child { margin-left: 16px; }
+    html.no-flex-gap .admin-tools > * { margin: 5px; }
 
     html.no-flex-gap .power-track { margin-right: 13px; }
     html.no-flex-gap .intro-actions > * + * { margin-left: 9px; }
@@ -1445,9 +1492,7 @@
         padding: 0;
         border: 0;
         justify-content: flex-start;
-        gap: 8px;
       }
-      .crest { width: 42px; height: 42px; flex-basis: 42px; font-size: 18px; }
       .brand-name { display: block; font-size: 11px; line-height: 1.25; max-width: 240px; }
       .menu-btn { width: 40px; height: 40px; flex-basis: 40px; }
       .sidebar-nav { right: 16px; }
@@ -1455,7 +1500,6 @@
       .topbar { min-height: 38px; }
       .topbar-title { font-size: 11px; }
       .topbar-actions { gap: 10px; }
-      html.no-flex-gap .brand-name { margin-left: 8px; }
       html.no-flex-gap .topbar-actions > * + * { margin-left: 10px; }
       .hero { display: block; margin-top: 8px; }
       .welcome-panel {
@@ -1517,6 +1561,7 @@
       .role-tabs { grid-gap: 12px; }
       .field.full { grid-column: auto; }
       .role-tabs { gap: 12px; }
+      .role-tabs { grid-gap: 12px; }
       .role-tab { font-size: 11px; min-height: 42px; }
       .form-options { align-items: flex-start; }
       .toast { left: 14px; right: 14px; bottom: 14px; max-width: none; }
@@ -1623,8 +1668,7 @@
   <div class="shell" id="portalShell" hidden>
     <aside class="sidebar">
       <div class="brand">
-        <div class="crest" aria-hidden="true">SIL</div>
-        <p class="brand-name">ST IGNATIUS OF LOYOLA<br>BOARDING SECONDARY SCHOOL<span>WITH GOD'S HELP</span></p>
+        <p class="brand-name">ST IGNATIUS OF LOYOLA BOARDING SECONDARY SCHOOL<span>WITH GOD'S HELP</span></p>
       </div>
 
       <nav class="sidebar-nav" aria-label="Main navigation">
@@ -1659,7 +1703,7 @@
         <div class="topbar-title">Examination Portal</div>
         <div class="topbar-actions">
           <button class="text-link" id="changePortalBtn" type="button">Change portal</button>
-          <div class="secure"><span class="secure-dot"></span><span>Local demo portal</span></div>
+          <div class="secure"><span class="secure-dot"></span><span>Live Portal</span></div>
         </div>
       </header>
 
@@ -1858,13 +1902,21 @@
                 <option>Biology</option>
                 <option>History</option>
                 <option>Geography</option>
+                <option>Agriculture</option>
+                <option>Social Studies</option>
                 <option>Bible knowledge</option>
                 <option>French</option>
               </select>
             </div>
             <div class="field full">
+              <label for="marksStudentName">Student Name</label>
+              <input id="marksStudentName" type="text" autocomplete="off" placeholder="Type the student's name" aria-describedby="studentLookupStatus" required>
+              <div id="studentSuggestions" class="student-suggestions" role="listbox" aria-label="Matching students" hidden></div>
+              <p id="studentLookupStatus" class="student-lookup-status" role="status" aria-live="polite">Type a student's name to find their ID and registered class.</p>
+            </div>
+            <div class="field">
               <label for="marksStudentId">Student ID</label>
-              <input id="marksStudentId" type="text" placeholder="Enter the registered student ID" required>
+              <input id="marksStudentId" type="text" placeholder="Found from student name" readonly>
             </div>
             <div class="field">
               <label for="marksTerm">Term</label>
@@ -1978,6 +2030,11 @@
     let currentTeacherPassword = "";
     let currentStudentId = "";
     let currentStudentPassword = "";
+    let markStudentDirectory = [];
+    let markStudentDirectoryLoaded = false;
+    let markStudentDirectoryError = "";
+    let markStudentDirectoryRequestId = 0;
+    let selectedMarkStudent = null;
 
     async function callSupabaseRpc(functionName, params = {}) {
       const actionMap = {
@@ -2219,6 +2276,12 @@
       currentTeacherPassword = "";
       currentStudentId = "";
       currentStudentPassword = "";
+      markStudentDirectory = [];
+      markStudentDirectoryLoaded = false;
+      markStudentDirectoryError = "";
+      markStudentDirectoryRequestId += 1;
+      selectedMarkStudent = null;
+      document.getElementById("marksForm").reset();
       portalShell.hidden = true;
       portalShell.classList.remove("student-only");
       powerStarted = false;
@@ -2639,6 +2702,154 @@
       return element.innerHTML;
     }
 
+    function setStudentLookupStatus(message, state) {
+      const status = document.getElementById("studentLookupStatus");
+      status.textContent = message;
+      status.className = "student-lookup-status" + (state ? " " + state : "");
+    }
+
+    function showSelectedMarkStudent(student, includeIdInName) {
+      const selectedClass = document.getElementById("teacherClass").value;
+      selectedMarkStudent = student;
+      document.getElementById("marksStudentId").value = student.id;
+      const suggestions = document.getElementById("studentSuggestions");
+      suggestions.innerHTML = "";
+      suggestions.hidden = true;
+      if (includeIdInName) {
+        document.getElementById("marksStudentName").value = student.displayLabel;
+      }
+
+      if (selectedClass && selectedClass !== student.grade) {
+        setStudentLookupStatus(
+          "ID found: " + student.id + ". " + student.fullName +
+          " is registered in " + student.grade + ", not " + selectedClass +
+          ". Change the class before saving.",
+          "error"
+        );
+      } else {
+        setStudentLookupStatus(
+          "ID found: " + student.id + ". " + student.fullName +
+          " is registered in " + student.grade +
+          (selectedClass ? ". The selected class matches." : ". Select this class before saving."),
+          "found"
+        );
+      }
+    }
+
+    function updateMarkStudentLookup() {
+      const nameInput = document.getElementById("marksStudentName");
+      const idInput = document.getElementById("marksStudentId");
+      const suggestions = document.getElementById("studentSuggestions");
+      const query = nameInput.value.trim().toLowerCase();
+
+      selectedMarkStudent = null;
+      idInput.value = "";
+      suggestions.innerHTML = "";
+      suggestions.hidden = true;
+
+      if (!markStudentDirectoryLoaded) {
+        setStudentLookupStatus(
+          markStudentDirectoryError || "Loading registered students...",
+          markStudentDirectoryError ? "error" : ""
+        );
+        return;
+      }
+
+      if (!query) {
+        setStudentLookupStatus("Type a student's name to find their ID and registered class.");
+        return;
+      }
+
+      const exactLabel = markStudentDirectory.find((student) =>
+        student.displayLabel.toLowerCase() === query
+      );
+      if (exactLabel) {
+        showSelectedMarkStudent(exactLabel, false);
+        return;
+      }
+
+      const matches = markStudentDirectory.filter((student) =>
+        student.fullName.toLowerCase().indexOf(query) !== -1 ||
+        student.id.toLowerCase().indexOf(query) !== -1
+      );
+      const exactNames = matches.filter((student) =>
+        student.fullName.toLowerCase() === query
+      );
+      if (exactNames.length === 1) {
+        showSelectedMarkStudent(exactNames[0], false);
+        return;
+      }
+      if (matches.length === 1) {
+        showSelectedMarkStudent(matches[0], false);
+        return;
+      }
+      if (!matches.length) {
+        setStudentLookupStatus("No registered student matches that name or ID.", "error");
+        return;
+      }
+
+      const visibleMatches = matches.slice(0, 8);
+      setStudentLookupStatus(
+        matches.length > 8
+          ? matches.length + " students match. Showing 8; type more to narrow the list."
+          : matches.length + " students match. Select the correct name, ID, and class below.",
+        "found"
+      );
+      visibleMatches.forEach((student) => {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = "student-suggestion";
+        option.setAttribute("role", "option");
+        option.textContent = student.displayLabel;
+        option.addEventListener("click", () => showSelectedMarkStudent(student, true));
+        suggestions.appendChild(option);
+      });
+      suggestions.hidden = false;
+    }
+
+    async function loadMarkStudentDirectory() {
+      if (markStudentDirectoryLoaded) {
+        updateMarkStudentLookup();
+        return;
+      }
+
+      const requestId = ++markStudentDirectoryRequestId;
+      setStudentLookupStatus("Loading registered students...");
+      markStudentDirectoryError = "";
+      try {
+        const remoteAccounts = await callSupabaseRpc("list_school_accounts");
+        if (requestId !== markStudentDirectoryRequestId) return;
+        if (!Array.isArray(remoteAccounts)) {
+          throw new Error("The student list could not be read.");
+        }
+        markStudentDirectory = remoteAccounts
+          .filter((account) => account.role === "student")
+          .map((account) => {
+            const student = {
+              id: String(account.external_id || account.id || "").trim(),
+              firstName: String(account.first_name || account.firstName || "").trim(),
+              lastName: String(account.last_name || account.lastName || "").trim(),
+              grade: String(account.grade || "").trim()
+            };
+            student.fullName = (student.firstName + " " + student.lastName).trim();
+            student.displayLabel =
+              student.fullName + " (" + student.id + ") - " + student.grade;
+            return student;
+          })
+          .filter((student) => student.id && student.fullName && student.grade);
+        markStudentDirectoryLoaded = true;
+        updateMarkStudentLookup();
+        if (!markStudentDirectory.length) {
+          setStudentLookupStatus("No students are registered yet.");
+        }
+      } catch (error) {
+        if (requestId !== markStudentDirectoryRequestId) return;
+        markStudentDirectoryError = "Could not load registered students: " + error.message;
+        setStudentLookupStatus(markStudentDirectoryError, "error");
+        showToast("Could not load registered students: " + error.message);
+      }
+    }
+
     function openAdminDashboard() {
       formCard.hidden = true;
       adminPanel.hidden = false;
@@ -2655,8 +2866,19 @@
       reportPanel.hidden = true;
       hero.classList.remove("student-view");
       hero.classList.add("teacher-view");
+      document.getElementById("marksForm").reset();
+      markStudentDirectoryRequestId += 1;
+      markStudentDirectory = [];
+      markStudentDirectoryLoaded = false;
+      markStudentDirectoryError = "";
+      selectedMarkStudent = null;
+      document.getElementById("studentSuggestions").innerHTML = "";
+      document.getElementById("studentSuggestions").hidden = true;
+      document.getElementById("marksStudentId").value = "";
+      setStudentLookupStatus("Loading registered students...");
       document.getElementById("teacherWelcome").textContent =
         "Approved teacher: " + account.firstName + " " + account.lastName;
+      loadMarkStudentDirectory();
     }
 
     async function openStudentReport(account) {
@@ -2949,6 +3171,9 @@
       showToast("For registration help, contact the school office.");
     });
 
+    document.getElementById("marksStudentName").addEventListener("input", updateMarkStudentLookup);
+    document.getElementById("teacherClass").addEventListener("change", updateMarkStudentLookup);
+
     document.getElementById("marksForm").addEventListener("submit", async (event) => {
       event.preventDefault();
 
@@ -2957,6 +3182,20 @@
       const subject = document.getElementById("teacherSubject").value;
       const selectedTerm = document.getElementById("marksTerm").value;
       const mark = Number(document.getElementById("subjectMark").value);
+      if (!selectedMarkStudent || selectedMarkStudent.id !== studentIdValue) {
+        showToast("Type a student's name and select the correct match before saving.");
+        return;
+      }
+
+      if (selectedMarkStudent.grade !== studentClass) {
+        updateMarkStudentLookup();
+        showToast(
+          "Class mismatch: this student is registered in " + selectedMarkStudent.grade +
+          ", but you selected " + studentClass + "."
+        );
+        return;
+      }
+
       let student = getAccounts().find((account) =>
         account.role === "student" &&
         account.id.toLowerCase() === studentIdValue.toLowerCase()
@@ -2973,7 +3212,6 @@
             student.id = student.external_id;
             student.firstName = student.first_name;
             student.lastName = student.last_name;
-            student.grade = student.grade;
           }
         }
       } catch (error) {
@@ -2987,7 +3225,10 @@
       }
 
       if (student.grade !== studentClass) {
-        showToast("This student is registered in " + student.grade + ".");
+        showToast(
+          "Class mismatch: " + student.firstName + " " + student.lastName +
+          " is registered in " + student.grade + ", but you selected " + studentClass + "."
+        );
         return;
       }
 
@@ -3010,6 +3251,7 @@
       }
       showToast("Term mark saved for " + student.firstName + " " + student.lastName + ".");
       document.getElementById("marksForm").reset();
+      updateMarkStudentLookup();
     });
 
     document.getElementById("reportTerm").addEventListener("change", () => {
@@ -3025,6 +3267,14 @@
     document.getElementById("teacherLogoutBtn").addEventListener("click", () => {
       currentTeacherId = "";
       currentTeacherPassword = "";
+      markStudentDirectoryRequestId += 1;
+      markStudentDirectory = [];
+      markStudentDirectoryLoaded = false;
+      markStudentDirectoryError = "";
+      selectedMarkStudent = null;
+      document.getElementById("studentSuggestions").innerHTML = "";
+      document.getElementById("studentSuggestions").hidden = true;
+      document.getElementById("marksForm").reset();
       teacherPanel.hidden = true;
       formCard.hidden = false;
       hero.classList.remove("teacher-view");
