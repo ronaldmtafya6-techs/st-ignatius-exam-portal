@@ -1992,6 +1992,27 @@
     const SUPABASE_URL = "https://qoweplkzlnrkcorqbtmf.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_k5xS7ZKuNKBGGk0-2DS7fQ_eIwY7flc";
     const PORTAL_API_URL = `${SUPABASE_URL}/functions/v1/portal-api`;
+    const safeStorage = {
+      get(key) {
+        try { return window.localStorage.getItem(key); } catch { return null; }
+      },
+      set(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+          return true;
+        } catch {
+          return false;
+        }
+      },
+      remove(key) {
+        try {
+          window.localStorage.removeItem(key);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+    };
     let currentAdminId = "";
     let currentAdminPassword = "";
     let currentTeacherId = "";
@@ -2057,6 +2078,8 @@
 
       const response = await fetch(PORTAL_API_URL, {
         method: "POST",
+        mode: "cors",
+        cache: "no-store",
         headers: {
           "apikey": SUPABASE_PUBLISHABLE_KEY,
           "Content-Type": "application/json"
@@ -2176,7 +2199,7 @@
     }
 
     function configureStaffGate() {
-      const passwordExists = Boolean(localStorage.getItem(sharedPasswordKey));
+      const passwordExists = Boolean(safeStorage.get(sharedPasswordKey));
       confirmPasswordField.hidden = passwordExists;
       confirmPasswordInput.required = !passwordExists;
       sharedPasswordInput.autocomplete = passwordExists ? "current-password" : "new-password";
@@ -2235,6 +2258,7 @@
       currentStudentPassword = "";
       portalShell.hidden = true;
       portalShell.classList.remove("student-only");
+      powerStarted = false;
       tabs.forEach((tab) => { tab.hidden = true; });
       introScreen.hidden = false;
       showIntroPanel(introChoices);
@@ -2242,6 +2266,7 @@
 
     function exitStudentPortal() {
       form.reset();
+      powerStarted = false;
       currentStudentId = "";
       currentStudentPassword = "";
       portalShell.hidden = true;
@@ -2323,7 +2348,10 @@
       window.setTimeout(revealIntroChoices, 4900);
     }
 
-    powerSwitch.addEventListener("click", () => {
+    let powerStarted = false;
+    function activatePortalSwitch() {
+      if (powerStarted) return;
+      powerStarted = true;
       powerGate.classList.add("is-on");
       powerSwitch.setAttribute("aria-checked", "true");
       powerSwitch.setAttribute("aria-label", "Portal switched on");
@@ -2336,8 +2364,11 @@
         introCard.hidden = false;
         introCard.classList.add("animation-started");
         startWelcomeSequence();
+        window.setTimeout(revealIntroChoices, 250);
       }, 300);
-    });
+    }
+    powerSwitch.addEventListener("click", activatePortalSwitch);
+    powerSwitch.addEventListener("touchend", activatePortalSwitch, { passive: true });
 
     document.getElementById("studentEntryBtn").addEventListener("click", () => {
       enterPortal("student");
@@ -2354,14 +2385,17 @@
 
     staffGateForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      const savedPassword = localStorage.getItem(sharedPasswordKey);
+      const savedPassword = safeStorage.get(sharedPasswordKey);
 
       if (!savedPassword) {
         if (sharedPasswordInput.value !== confirmPasswordInput.value) {
           showToast("The passwords do not match.");
           return;
         }
-        localStorage.setItem(sharedPasswordKey, sharedPasswordInput.value);
+        if (!safeStorage.set(sharedPasswordKey, sharedPasswordInput.value)) {
+          showToast("This browser blocked password storage. Enable website storage and try again.");
+          return;
+        }
         showToast("Demo access password created for this browser.");
       } else if (sharedPasswordInput.value !== savedPassword) {
         showToast("Incorrect shared access password.");
@@ -2391,26 +2425,26 @@
 
     function getAccounts() {
       try {
-        return JSON.parse(localStorage.getItem("silAccounts") || "[]");
+        return JSON.parse(safeStorage.get("silAccounts") || "[]");
       } catch {
         return [];
       }
     }
 
     function saveAccounts(accounts) {
-      localStorage.setItem("silAccounts", JSON.stringify(accounts));
+      safeStorage.set("silAccounts", JSON.stringify(accounts));
     }
 
     function getMarks() {
       try {
-        return JSON.parse(localStorage.getItem("silMarks") || "[]");
+        return JSON.parse(safeStorage.get("silMarks") || "[]");
       } catch {
         return [];
       }
     }
 
     function saveMarks(marks) {
-      localStorage.setItem("silMarks", JSON.stringify(marks));
+      safeStorage.set("silMarks", JSON.stringify(marks));
     }
 
     async function deleteAccountsByRole(role) {
