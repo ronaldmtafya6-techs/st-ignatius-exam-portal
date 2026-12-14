@@ -39,6 +39,9 @@
     }
 
     .power-gate {
+      width: 100%;
+      max-width: 520px;
+      padding: 28px;
       width: min(100%, 520px);
       padding: clamp(26px, 5vw, 46px);
       border: 1px solid rgba(24, 112, 74, 0.10);
@@ -51,6 +54,7 @@
     .power-school-name {
       margin: 0;
       color: var(--green-900);
+      font: 700 20px/1.35 Georgia, "Times New Roman", serif;
       font: 700 clamp(17px, 3.5vw, 23px)/1.35 Georgia, "Times New Roman", serif;
     }
 
@@ -118,6 +122,9 @@
     .power-switch:disabled { cursor: wait; }
 
     .intro-card {
+      width: 100%;
+      max-width: 790px;
+      padding: 28px;
       width: min(100%, 790px);
       padding: clamp(24px, 5vw, 52px);
       border: 1px solid rgba(24, 112, 74, 0.10);
@@ -153,6 +160,7 @@
     .intro-card h1 {
       margin: 10px 0 7px;
       color: var(--green-900);
+      font: 700 32px/1.13 Georgia, "Times New Roman", serif;
       font: 700 clamp(27px, 5vw, 42px)/1.13 Georgia, "Times New Roman", serif;
     }
 
@@ -188,6 +196,8 @@
     }
 
     .animation-stage {
+      width: 100%;
+      max-width: 500px;
       width: min(100%, 500px);
       height: 190px;
       margin: 12px auto 0;
@@ -245,10 +255,12 @@
     .intro-choice-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-gap: 12px;
       gap: 12px;
     }
 
     #staffRoleChoices .intro-choice-grid {
+      grid-gap: 24px;
       gap: 24px;
     }
 
@@ -447,6 +459,7 @@
       color: var(--white);
       cursor: pointer;
       place-content: center;
+      grid-gap: 4px;
       gap: 4px;
     }
 
@@ -545,6 +558,7 @@
       display: grid;
       grid-template-columns: minmax(420px, 760px);
       justify-content: center;
+      grid-gap: 26px;
       gap: 26px;
       align-items: stretch;
     }
@@ -612,6 +626,7 @@
       max-width: 390px;
       margin: 24px 0 18px;
       font-family: Georgia, "Times New Roman", serif;
+      font-size: 48px;
       font-size: clamp(38px, 4vw, 58px);
       line-height: 1.04;
       font-weight: 700;
@@ -632,6 +647,7 @@
       bottom: 42px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      grid-gap: 12px;
       gap: 12px;
       z-index: 1;
     }
@@ -696,6 +712,7 @@
     .role-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      grid-gap: 16px;
       gap: 16px;
       margin: 22px 0 24px;
       padding: 5px;
@@ -727,11 +744,13 @@
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-gap: 16px;
       gap: 16px;
     }
 
     .field {
       display: grid;
+      grid-gap: 7px;
       gap: 7px;
     }
 
@@ -921,6 +940,7 @@
     .admin-summary {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      grid-gap: 10px;
       gap: 10px;
       margin: 20px 0;
     }
@@ -1027,6 +1047,7 @@
     .admin-password-reset-form {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-gap: 12px;
       gap: 12px;
       margin-top: 12px;
     }
@@ -1037,6 +1058,7 @@
     .admin-table-wrap {
       max-height: 180px;
       overflow: auto;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
       border-radius: 8px;
     }
@@ -1056,6 +1078,7 @@
     }
 
     .admin-table th {
+      position: -webkit-sticky;
       position: sticky;
       top: 0;
       background: var(--cream);
@@ -1141,6 +1164,7 @@
     .student-info {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
+      grid-gap: 10px;
       gap: 10px;
       margin: 18px 0;
     }
@@ -1180,6 +1204,7 @@
     .report-table-wrap {
       max-height: 330px;
       overflow: auto;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
       border-radius: 8px;
     }
@@ -1203,6 +1228,7 @@
     }
 
     .report-table th {
+      position: -webkit-sticky;
       position: sticky;
       top: 0;
       background: var(--green-900);
@@ -1235,6 +1261,7 @@
     .teacher-form {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-gap: 14px;
       gap: 14px;
       margin-top: 18px;
     }
@@ -1243,6 +1270,7 @@
       grid-column: 1 / -1;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      grid-gap: 12px;
       gap: 12px;
       padding: 14px;
       border-radius: 9px;
@@ -1284,6 +1312,20 @@
       transform: translateY(0);
       opacity: 1;
     }
+
+    html.no-flex-gap .power-track { margin-right: 13px; }
+    html.no-flex-gap .intro-actions > * + * { margin-left: 9px; }
+    html.no-flex-gap .brand-name { margin-left: 12px; }
+    html.no-flex-gap .nav-item svg { margin-right: 11px; }
+    html.no-flex-gap .topbar-actions > * + * { margin-left: 20px; }
+    html.no-flex-gap .secure-dot { margin-right: 7px; }
+    html.no-flex-gap .eyebrow::before { margin-right: 8px; }
+    html.no-flex-gap .check span { margin-left: 8px; }
+    html.no-flex-gap .form-heading .step,
+    html.no-flex-gap .admin-header .logout-btn,
+    html.no-flex-gap .admin-performance > .field,
+    html.no-flex-gap .report-header > :last-child { margin-left: 16px; }
+    html.no-flex-gap .admin-tools > * { margin: 5px; }
 
     .power-gate,
     .intro-card,
@@ -1393,6 +1435,7 @@
         padding: 10px 16px;
         flex-direction: row;
         align-items: center;
+        position: -webkit-sticky;
         position: sticky;
         top: 0;
         z-index: 10;
@@ -1412,6 +1455,8 @@
       .topbar { min-height: 38px; }
       .topbar-title { font-size: 11px; }
       .topbar-actions { gap: 10px; }
+      html.no-flex-gap .brand-name { margin-left: 8px; }
+      html.no-flex-gap .topbar-actions > * + * { margin-left: 10px; }
       .hero { display: block; margin-top: 8px; }
       .welcome-panel {
         min-height: 230px;
@@ -1469,6 +1514,7 @@
       .welcome-panel h1 { font-size: 29px; }
       .welcome-panel p { max-width: 310px; }
       .form-grid { grid-template-columns: 1fr; }
+      .role-tabs { grid-gap: 12px; }
       .field.full { grid-column: auto; }
       .role-tabs { gap: 12px; }
       .role-tab { font-size: 11px; min-height: 42px; }
@@ -1481,8 +1527,8 @@
   <section class="intro-screen" id="introScreen" aria-labelledby="introTitle">
     <div class="power-gate" id="powerGate">
       <div class="intro-crest" aria-hidden="true">SIL</div>
-      <p class="power-school-name">ST IGNATIUS OF LOYOLA<br>BOARDING SECONDARY SCHOOL</p>
-      <p class="intro-motto">With God's help</p>
+      <p class="power-school-name">ST IGNATIUS OF LOYOLA BOARDING SECONDARY SCHOOL</p>
+      <p class="intro-motto">WITH GOD'S HELP</p>
       <p class="power-status" id="powerStatus">School portal is off</p>
       <button class="power-switch" id="powerSwitch" type="button" role="switch" aria-checked="false">
         <span class="power-track" aria-hidden="true">
@@ -1610,7 +1656,7 @@
 
     <main class="main">
       <header class="topbar">
-        <div class="topbar-title">School Information Portal</div>
+        <div class="topbar-title">Examination Portal</div>
         <div class="topbar-actions">
           <button class="text-link" id="changePortalBtn" type="button">Change portal</button>
           <div class="secure"><span class="secure-dot"></span><span>Local demo portal</span></div>
@@ -1881,18 +1927,39 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    (function () {
+      var flexProbe = document.createElement("div");
+      var firstFlexChild = document.createElement("div");
+      var secondFlexChild = document.createElement("div");
+      flexProbe.style.display = "flex";
+      flexProbe.style.flexDirection = "column";
+      flexProbe.style.rowGap = "1px";
+      flexProbe.style.position = "absolute";
+      flexProbe.style.visibility = "hidden";
+      firstFlexChild.style.height = "1px";
+      secondFlexChild.style.height = "1px";
+      flexProbe.appendChild(firstFlexChild);
+      flexProbe.appendChild(secondFlexChild);
+      document.body.appendChild(flexProbe);
+      var supportsFlexGap = flexProbe.scrollHeight === 3;
+      document.body.removeChild(flexProbe);
+      if (!supportsFlexGap) {
+        document.documentElement.className += " no-flex-gap";
+      }
+    }());
+
     const SUPABASE_URL = "https://qoweplkzlnrkcorqbtmf.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_k5xS7ZKuNKBGGk0-2DS7fQ_eIwY7flc";
     const PORTAL_API_URL = `${SUPABASE_URL}/functions/v1/portal-api`;
     const safeStorage = {
       get(key) {
-        try { return window.localStorage.getItem(key); } catch { return null; }
+        try { return window.localStorage.getItem(key); } catch (error) { return null; }
       },
       set(key, value) {
         try {
           window.localStorage.setItem(key, value);
           return true;
-        } catch {
+        } catch (error) {
           return false;
         }
       },
@@ -1900,7 +1967,7 @@
         try {
           window.localStorage.removeItem(key);
           return true;
-        } catch {
+        } catch (error) {
           return false;
         }
       }
@@ -1988,12 +2055,12 @@
       if (text) {
         try {
           result = JSON.parse(text);
-        } catch {
+        } catch (error) {
           throw new Error("The Supabase server returned an invalid response.");
         }
       }
       if (!response.ok) {
-        throw new Error(result?.message || result?.error || "Supabase request failed.");
+        throw new Error((result && result.message) || (result && result.error) || "Supabase request failed.");
       }
       return result;
     }
@@ -2321,7 +2388,7 @@
     function getAccounts() {
       try {
         return JSON.parse(safeStorage.get("silAccounts") || "[]");
-      } catch {
+      } catch (error) {
         return [];
       }
     }
@@ -2333,7 +2400,7 @@
     function getMarks() {
       try {
         return JSON.parse(safeStorage.get("silMarks") || "[]");
-      } catch {
+      } catch (error) {
         return [];
       }
     }
@@ -2357,8 +2424,8 @@
 
       try {
         const result = await callSupabaseRpc("delete_accounts_by_role", { p_role: role });
-        if (!result?.ok) {
-          showToast(result?.error || "Accounts could not be deleted.");
+        if (!result || !result.ok) {
+          showToast((result && result.error) || "Accounts could not be deleted.");
           return;
         }
       } catch (error) {
@@ -2384,8 +2451,8 @@
           p_role: "student",
           p_external_id: accountId
         });
-        if (!result?.ok) {
-          showToast(result?.error || "Student could not be deleted.");
+        if (!result || !result.ok) {
+          showToast((result && result.error) || "Student could not be deleted.");
           return;
         }
       } catch (error) {
@@ -2414,8 +2481,8 @@
 
       try {
         const result = await callSupabaseRpc("reset_school_portal_keep_admins");
-        if (!result?.ok) {
-          showToast(result?.error || "Portal could not be reset.");
+        if (!result || !result.ok) {
+          showToast((result && result.error) || "Portal could not be reset.");
           return;
         }
       } catch (error) {
@@ -2438,8 +2505,8 @@
       let clearedCount = 0;
       try {
         const result = await callSupabaseRpc("reset_marks_for_term", { p_term: selectedTerm });
-        if (!result?.ok) {
-          showToast(result?.error || "Term marks could not be reset.");
+        if (!result || !result.ok) {
+          showToast((result && result.error) || "Term marks could not be reset.");
           return;
         }
         clearedCount = result.deleted || 0;
@@ -2635,9 +2702,9 @@
         const position = await callSupabaseRpc("get_class_position", {
           p_term: document.getElementById("reportTerm").value
         });
-        const positionLabel = position?.position
+        const positionLabel = position && position.position
           ? position.position + " of " + position.class_size
-          : "Not ranked yet (" + (position?.class_size || 0) + " students)";
+          : "Not ranked yet (" + ((position && position.class_size) || 0) + " students)";
         document.getElementById("reportPosition").textContent = positionLabel;
       } catch (error) {
         document.getElementById("reportPosition").textContent = "Unavailable";
@@ -2797,8 +2864,8 @@
               p_external_id: studentId.value.trim(),
               p_password: password.value
             });
-            if (!adminSignIn?.ok) {
-              showToast(adminSignIn?.error || "Incorrect admin password.");
+            if (!adminSignIn || !adminSignIn.ok) {
+              showToast((adminSignIn && adminSignIn.error) || "Incorrect admin password.");
               return;
             }
             currentAdminId = studentId.value.trim();
@@ -2823,8 +2890,8 @@
           showToast(error.message);
           return;
         }
-        if (!account?.ok) {
-          showToast(account?.error || "Incorrect password.");
+        if (!account || !account.ok) {
+          showToast((account && account.error) || "Incorrect password.");
           return;
         }
         account.id = account.id || studentId.value.trim();
@@ -2867,8 +2934,8 @@
         showToast(error.message);
         return;
       }
-      if (!registration?.ok) {
-        showToast(registration?.error || "Registration failed.");
+      if (!registration || !registration.ok) {
+        showToast((registration && registration.error) || "Registration failed.");
         return;
       }
 
@@ -2933,8 +3000,8 @@
           p_mark: mark,
           p_entered_by: "teacher"
         });
-        if (!saved?.ok) {
-          showToast(saved?.error || "Mark could not be saved.");
+        if (!saved || !saved.ok) {
+          showToast((saved && saved.error) || "Mark could not be saved.");
           return;
         }
       } catch (error) {
@@ -3043,15 +3110,15 @@
       confirmButton.textContent = "Verifying code...";
       try {
         const result = await postResetRequest("/api/reset/confirm", { code });
-        if (!result?.ok) {
-          showToast(result?.error || "The reset code could not be verified.");
+        if (!result || !result.ok) {
+          showToast((result && result.error) || "The reset code could not be verified.");
           return;
         }
         const changed = await callSupabaseRpc("change_admin_shared_password", {
           p_new_password: newPassword
         });
-        if (!changed?.ok) {
-          showToast(changed?.error || "The shared password could not be changed.");
+        if (!changed || !changed.ok) {
+          showToast((changed && changed.error) || "The shared password could not be changed.");
           return;
         }
         adminPasswordResetForm.reset();
@@ -3081,8 +3148,8 @@
             p_role: "teacher",
             p_external_id: button.dataset.accountId
           });
-          if (!result?.ok) {
-            showToast(result?.error || "Teacher could not be deleted.");
+          if (!result || !result.ok) {
+            showToast((result && result.error) || "Teacher could not be deleted.");
             return;
           }
         } catch (error) {
@@ -3105,8 +3172,8 @@
           p_external_id: button.dataset.accountId,
           p_status: status
         });
-        if (!result?.ok) {
-          showToast(result?.error || "Teacher status could not be updated.");
+        if (!result || !result.ok) {
+          showToast((result && result.error) || "Teacher status could not be updated.");
           return;
         }
       } catch (error) {
@@ -3134,14 +3201,14 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-      } catch {
+      } catch (error) {
         throw new Error("Reset email server is unavailable. Start portal-server.ps1 and open http://127.0.0.1:8765/.");
       }
 
       let result;
       try {
         result = await response.json();
-      } catch {
+      } catch (error) {
         throw new Error("The reset server returned an invalid response.");
       }
       if (!response.ok) {
