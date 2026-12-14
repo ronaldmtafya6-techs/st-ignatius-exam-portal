@@ -1,0 +1,3110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18704a">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>ST IGNATIUS OF LOYOLA | School Portal</title>
+  <style>
+    :root {
+      --green-900: #103c2c;
+      --green-800: #15583b;
+      --green-700: #18704a;
+      --green-600: #23865b;
+      --green-100: #eaf4ef;
+      --green-50: #f5faf7;
+      --card-green: #008000;
+      --cream: #f7f8f3;
+      --text: #1d2b25;
+      --muted: #68766f;
+      --border: #dfe7e2;
+      --white: #ffffff;
+      --shadow: 0 18px 45px rgba(24, 112, 74, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    .intro-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      background:
+        radial-gradient(circle at 50% 0, rgba(35, 134, 91, 0.12), transparent 28rem),
+        linear-gradient(145deg, #fbfcf8 0%, #edf5f0 100%);
+    }
+
+    .power-gate {
+      width: min(100%, 520px);
+      padding: clamp(26px, 5vw, 46px);
+      border: 1px solid rgba(24, 112, 74, 0.10);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .power-school-name {
+      margin: 0;
+      color: var(--green-900);
+      font: 700 clamp(17px, 3.5vw, 23px)/1.35 Georgia, "Times New Roman", serif;
+    }
+
+    .power-status {
+      margin: 28px 0 16px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .power-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      padding: 10px 16px;
+      border: 1px solid #8f1d16;
+      border-radius: 999px;
+      background: #b42318;
+      color: var(--white);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .power-track {
+      width: 72px;
+      height: 40px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      border-radius: 999px;
+      background: #7f1d1d;
+      transition: background .25s ease;
+    }
+
+    .power-thumb {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--green-800);
+      box-shadow: 0 2px 6px rgba(16, 60, 44, .18);
+      transition: transform .25s ease;
+    }
+
+    .power-thumb svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .power-gate.is-on .power-switch {
+      border-color: #0f5132;
+      background: var(--green-700);
+      color: var(--white);
+    }
+    .power-gate.is-on .power-track { background: #0f5132; }
+    .power-gate.is-on .power-thumb { transform: translateX(32px); }
+    .power-gate.is-on .power-status { color: var(--green-700); }
+    .power-switch:focus-visible { outline: 3px solid #8cc9a8; outline-offset: 6px; border-radius: 8px; }
+    .power-switch:disabled { cursor: wait; }
+
+    .intro-card {
+      width: min(100%, 790px);
+      padding: clamp(24px, 5vw, 52px);
+      border: 1px solid rgba(24, 112, 74, 0.10);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .intro-card.has-step .animation-stage { display: none; }
+
+    .intro-crest {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 15px;
+      display: grid;
+      place-items: center;
+      border: 3px solid #d7e9de;
+      border-radius: 50%;
+      background: var(--green-900);
+      color: var(--white);
+      font: 700 20px Georgia, serif;
+    }
+
+    .intro-kicker {
+      color: var(--green-700);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .intro-card h1 {
+      margin: 10px 0 7px;
+      color: var(--green-900);
+      font: 700 clamp(27px, 5vw, 42px)/1.13 Georgia, "Times New Roman", serif;
+    }
+
+    .intro-school-name {
+      min-height: 2.8em;
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--green-700);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.15px;
+      line-height: 1.5;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: .9em;
+      margin-left: 5px;
+      vertical-align: -.08em;
+      background: currentColor;
+      animation: cursorBlink .75s steps(1, end) infinite;
+    }
+
+    @keyframes cursorBlink {
+      50% { opacity: 0; }
+    }
+
+    .intro-motto {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font: italic 15px Georgia, "Times New Roman", serif;
+    }
+
+    .animation-stage {
+      width: min(100%, 500px);
+      height: 190px;
+      margin: 12px auto 0;
+      overflow: hidden;
+    }
+
+    .animation-stage svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .walker {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .intro-card.animation-started .walker {
+      animation: walkAcross 2.7s cubic-bezier(.45, 0, .55, 1) forwards;
+    }
+
+    .walk-leg-back {
+      transform-box: view-box;
+      transform-origin: 66px 101px;
+    }
+
+    .intro-card.animation-started .walk-leg-back {
+      animation: limbSwing .45s ease-in-out 0s 6 forwards;
+    }
+
+    .walk-leg-front {
+      transform-box: view-box;
+      transform-origin: 82px 101px;
+    }
+
+    .intro-card.animation-started .walk-leg-front {
+      animation: limbSwing .45s ease-in-out .15s 6 forwards;
+    }
+
+    .walk-arm-back,
+    .walk-arm-front {
+      transform-box: view-box;
+    }
+
+    .walk-arm-back {
+      transform-origin: 61px 68px;
+    }
+
+    .intro-card.animation-started .walk-arm-back {
+      animation: limbSwing .45s ease-in-out .15s 6 forwards;
+    }
+
+    .walk-arm-front {
+      transform-origin: 87px 68px;
+    }
+
+    .intro-card.animation-started .walk-arm-front {
+      animation: limbSwing .45s ease-in-out 0s 6 forwards;
+    }
+
+    .bag-carrier {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .intro-card.animation-started .bag-carrier {
+      animation: walkAcross 2.7s cubic-bezier(.45, 0, .55, 1) forwards;
+    }
+
+    .bag-drop {
+      transform: translateY(0);
+    }
+
+    .intro-card.animation-started .bag-drop {
+      animation: dropBag .55s cubic-bezier(.3, .7, .4, 1.2) 2.65s forwards;
+    }
+
+    .bag-shake {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+
+    .intro-card.animation-started .bag-shake {
+      animation: shakeBag .55s ease-in-out 3.2s 3;
+    }
+
+    .walker-shadow {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .intro-card.animation-started .walker-shadow {
+      animation: walkAcross 2.7s cubic-bezier(.45, 0, .55, 1) forwards;
+    }
+
+    @keyframes walkAcross {
+      0% { transform: translateX(-8px); }
+      72% { transform: translateX(178px); }
+      82%, 100% { transform: translateX(190px); }
+    }
+
+    @keyframes limbSwing {
+      0% { transform: rotate(-14deg); }
+      50% { transform: rotate(14deg); }
+      100% { transform: rotate(0); }
+    }
+
+    @keyframes dropBag {
+      0% { transform: translateY(0); }
+      72% { transform: translateY(58px); }
+      86% { transform: translateY(48px); }
+      100% { transform: translateY(54px); }
+    }
+
+    @keyframes shakeBag {
+      0%, 100% { transform: rotate(0); }
+      20% { transform: rotate(-8deg); }
+      45% { transform: rotate(7deg); }
+      70% { transform: rotate(-5deg); }
+    }
+
+    .intro-options {
+      margin: 0 auto;
+      max-width: 470px;
+    }
+
+    .intro-options h2 {
+      margin: 4px 0 14px;
+      color: var(--green-900);
+      font: 700 23px Georgia, "Times New Roman", serif;
+    }
+
+    .intro-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .intro-choice {
+      min-height: 58px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green-50), var(--white));
+      color: var(--green-800);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .intro-choice:hover {
+      border-color: var(--green-600);
+      background: var(--green-100);
+      transform: translateY(-2px);
+    }
+
+    .intro-auth {
+      max-width: 390px;
+      margin: 20px auto 0;
+      text-align: left;
+    }
+
+    .intro-auth h2 {
+      margin: 0 0 7px;
+      color: var(--green-900);
+      font: 700 23px Georgia, "Times New Roman", serif;
+    }
+
+    .intro-auth p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .demo-warning {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fff6e4;
+      color: #77551b !important;
+    }
+
+    .intro-auth .field { margin-bottom: 12px; }
+
+    .intro-actions {
+      display: flex;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .intro-actions .submit-btn { flex: 1; }
+
+    .intro-back {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--green-50);
+      color: var(--green-800);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .student-only .sidebar-nav,
+    .student-only .menu-btn,
+    .student-only .role-tabs,
+    .student-only #changePortalBtn { display: none; }
+
+    .student-only .sidebar { justify-content: center; }
+    .student-only .brand { border: 0; padding: 0; }
+    .student-exit-row { display: none; }
+    .student-only .student-exit-row { display: block; }
+
+    .exit-btn {
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--green-50);
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .exit-btn:hover {
+      border-color: var(--green-600);
+      color: var(--green-800);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 5% 95%, rgba(35, 134, 91, 0.10), transparent 22rem),
+        linear-gradient(135deg, #fbfcf8 0%, #edf5f0 100%);
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: block;
+    }
+
+    .sidebar {
+      background: var(--green-900);
+      color: var(--white);
+      min-height: 82px;
+      padding: 12px 38px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      padding: 0 28px 0 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 0;
+    }
+
+    .crest {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--white);
+      color: var(--green-800);
+      border: 3px solid #d7e9de;
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      line-height: 1.3;
+      letter-spacing: 0.2px;
+      white-space: normal;
+      text-transform: uppercase;
+    }
+
+    .brand-name span {
+      display: block;
+      margin-top: 4px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: #bcd8c8;
+    }
+
+    .sidebar-nav {
+      display: none;
+      position: absolute;
+      right: 38px;
+      top: calc(100% - 4px);
+      z-index: 30;
+      min-width: 190px;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      background: var(--green-900);
+      box-shadow: 0 14px 28px rgba(16, 60, 44, 0.24);
+    }
+
+    .sidebar.nav-open .sidebar-nav { display: grid; }
+
+    .menu-btn {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      margin-left: auto;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      cursor: pointer;
+      place-content: center;
+      gap: 4px;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 19px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .nav-item {
+      appearance: none;
+      border: 0;
+      width: auto;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #d8e8df;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.2s ease;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+    }
+
+    .sidebar-footer {
+      margin-left: auto;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #b4cec0;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 26px 38px 38px;
+    }
+
+    .topbar {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .topbar-title {
+      color: var(--green-800);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .secure {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .secure-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38a66f;
+      box-shadow: 0 0 0 4px #dff1e7;
+    }
+
+    .hero {
+      max-width: 1180px;
+      margin: 16px auto 0;
+      display: grid;
+      grid-template-columns: minmax(420px, 760px);
+      justify-content: center;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .welcome-panel {
+      min-height: 590px;
+      border-radius: 18px;
+      padding: 48px 44px;
+      color: var(--white);
+      background:
+        linear-gradient(145deg, rgba(16, 60, 44, 0.92), rgba(24, 112, 74, 0.78)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 2px, transparent 2px 10px),
+        var(--green-800);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-panel::before,
+    .welcome-panel::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+    }
+
+    .welcome-panel::before {
+      width: 260px;
+      height: 260px;
+      right: -150px;
+      top: -90px;
+    }
+
+    .welcome-panel::after {
+      width: 180px;
+      height: 180px;
+      left: -110px;
+      bottom: -95px;
+    }
+
+    .welcome-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: #d2e9dc;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: #72bb97;
+    }
+
+    .welcome-panel h1 {
+      max-width: 390px;
+      margin: 24px 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 4vw, 58px);
+      line-height: 1.04;
+      font-weight: 700;
+    }
+
+    .welcome-panel p {
+      max-width: 390px;
+      margin: 0;
+      color: #d8e8df;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .welcome-stats {
+      position: absolute;
+      left: 44px;
+      right: 44px;
+      bottom: 42px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      z-index: 1;
+    }
+
+    .stat {
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding-top: 13px;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 20px;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 3px;
+      color: #bed8c8;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .form-card {
+      min-height: 590px;
+      background: var(--white);
+      border: 1px solid rgba(24, 112, 74, 0.08);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 26px 32px 30px;
+    }
+
+    .form-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .form-heading h2 {
+      margin: 0;
+      color: var(--green-900);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 27px;
+    }
+
+    .form-heading p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .step {
+      color: var(--green-700);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      padding-top: 5px;
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 22px 0 24px;
+      padding: 5px;
+      border-radius: 10px;
+      background: var(--cream);
+      border: 1px solid #edf0ec;
+    }
+
+    .role-tab {
+      min-height: 46px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: var(--green-50);
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .role-tab.active {
+      background: var(--white);
+      color: var(--green-800);
+      border-color: var(--border);
+      box-shadow: 0 4px 12px rgba(16, 60, 44, 0.08);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      color: #425149;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    input,
+    select {
+      width: 100%;
+      height: 45px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fcfdfb;
+      color: var(--text);
+      padding: 0 13px;
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    select option {
+      background: var(--white);
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--green-600);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(35, 134, 91, 0.10);
+    }
+
+    input::placeholder { color: #a2ada7; }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input { padding-right: 44px; }
+
+    .eye-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--green-50);
+      color: #718078;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .eye-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .form-options {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2px;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .check input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--green-700);
+    }
+
+    .text-link {
+      border: 0;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--green-100);
+      color: var(--green-700);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      grid-column: 1 / -1;
+      height: 48px;
+      margin-top: 3px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--green-700);
+      color: var(--white);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(24, 112, 74, 0.20);
+      transition: 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--green-800);
+      transform: translateY(-1px);
+    }
+
+    .signin-row {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 1px;
+    }
+
+    .signin-row button {
+      border: 0;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: var(--green-100);
+      color: var(--green-700);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-panel {
+      min-height: 590px;
+      background: var(--white);
+      border: 1px solid rgba(24, 112, 74, 0.08);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 26px 28px 30px;
+    }
+
+    .admin-panel[hidden] { display: none; }
+
+    .admin-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .admin-header h2 {
+      margin: 0;
+      color: var(--green-900);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 27px;
+    }
+
+    .admin-header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .logout-btn {
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--green-50);
+      color: var(--green-800);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .admin-performance {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--green-100);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .admin-performance h3 {
+      margin: 0 0 5px;
+      color: var(--green-900);
+      font-size: 13px;
+    }
+
+    .admin-performance p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .admin-performance .field {
+      min-width: 130px;
+    }
+
+    .admin-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--cream);
+      margin-bottom: 18px;
+    }
+
+    .admin-tools .field {
+      min-width: 150px;
+    }
+
+    .danger-btn {
+      min-height: 38px;
+      border: 1px solid #e7c7c7;
+      border-radius: 7px;
+      padding: 0 12px;
+      background: #fff6f5;
+      color: #963d36;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .danger-btn:hover {
+      background: #fce8e6;
+    }
+
+    .summary-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--cream);
+      padding: 12px 14px;
+    }
+
+    .summary-card strong {
+      display: block;
+      color: var(--green-800);
+      font-family: Georgia, serif;
+      font-size: 21px;
+    }
+
+    .summary-card span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .admin-section { margin-top: 14px; }
+
+    .admin-section h3 {
+      margin: 0 0 9px;
+      color: var(--green-900);
+      font-size: 14px;
+    }
+
+    .admin-password-reset-note {
+      margin: 0 0 12px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .admin-password-reset-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .admin-password-reset-form .field { min-width: 0; }
+    .admin-password-reset-form .submit-btn { grid-column: 1 / -1; }
+
+    .admin-table-wrap {
+      max-height: 180px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #edf1ee;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .admin-table th {
+      position: sticky;
+      top: 0;
+      background: var(--cream);
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 4px 7px;
+      background: #fff2d8;
+      color: #8a6117;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .status.approved {
+      background: #ddf1e5;
+      color: var(--green-800);
+    }
+
+    .action-btn {
+      height: 28px;
+      border: 0;
+      border-radius: 6px;
+      padding: 0 8px;
+      margin-right: 4px;
+      background: var(--green-700);
+      color: var(--white);
+      font: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .action-btn.reject {
+      background: #eef1ef;
+      color: #56635d;
+    }
+
+    .empty-row {
+      color: var(--muted);
+      text-align: center !important;
+    }
+
+    .report-panel {
+      min-height: 590px;
+      background: var(--white);
+      border: 1px solid rgba(24, 112, 74, 0.08);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 26px 28px 30px;
+      overflow: hidden;
+    }
+
+    .report-panel[hidden] { display: none; }
+
+    .report-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--green-700);
+    }
+
+    .report-header h2 {
+      margin: 0;
+      color: var(--green-900);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 27px;
+    }
+
+    .report-header p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .student-info {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .student-info div {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--cream);
+    }
+
+    .student-info span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .student-info strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--green-900);
+      font-size: 13px;
+    }
+
+    .student-info strong select {
+      height: 28px;
+      border: 0;
+      background: transparent;
+      color: var(--green-900);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 20px 0 0;
+    }
+
+    .report-table-wrap {
+      max-height: 330px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .report-table th,
+    .report-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #edf1ee;
+      text-align: left;
+    }
+
+    .report-table th + th,
+    .report-table td + td {
+      border-left: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .report-table th {
+      position: sticky;
+      top: 0;
+      background: var(--green-900);
+      color: var(--white);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .report-table td:last-child,
+    .report-table th:last-child {
+      text-align: center;
+    }
+
+    .hero.student-view {
+      grid-template-columns: 1fr;
+    }
+
+    .teacher-panel {
+      min-height: 590px;
+      background: var(--white);
+      border: 1px solid rgba(24, 112, 74, 0.08);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 26px 28px 30px;
+    }
+
+    .teacher-panel[hidden] { display: none; }
+
+    .teacher-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .marks-grid {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 14px;
+      border-radius: 9px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+    }
+
+    .marks-grid h3 {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--green-900);
+      font-size: 13px;
+    }
+
+    .hero.teacher-view {
+      grid-template-columns: 1fr;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      max-width: 340px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--green-900);
+      color: var(--white);
+      box-shadow: 0 14px 35px rgba(16, 60, 44, 0.25);
+      font-size: 13px;
+      line-height: 1.5;
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 20;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .power-gate,
+    .intro-card,
+    .welcome-panel,
+    .form-card,
+    .role-tabs,
+    .admin-panel,
+    .admin-performance,
+    .admin-tools,
+    .summary-card,
+    .report-panel,
+    .student-info div,
+    .teacher-panel,
+    .marks-grid {
+      background: var(--card-green);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .power-gate :not(button):not(input):not(select):not(option),
+    .intro-card :not(button):not(input):not(select):not(option),
+    .form-card :not(button):not(input):not(select):not(option),
+    .admin-panel :not(button):not(input):not(select):not(option),
+    .report-panel :not(button):not(input):not(select):not(option),
+    .teacher-panel :not(button):not(input):not(select):not(option) {
+      color: var(--white);
+    }
+
+    .power-gate .power-thumb:not(button):not(input):not(select) { color: var(--green-800); }
+    .power-gate.is-on .power-status { color: #e7f4ec; }
+    .intro-choice {
+      border-color: rgba(255, 255, 255, 0.45);
+      background: var(--card-green);
+      color: var(--white);
+    }
+    .intro-choice:hover { background: #006400; }
+    .admin-table th { background: #006400; color: var(--white); }
+    .admin-panel .status:not(button):not(input):not(select) { color: #805600; }
+    .admin-panel .status.approved:not(button):not(input):not(select) { color: var(--green-800); }
+    .report-header { border-bottom-color: rgba(255, 255, 255, 0.5); }
+    .student-info strong select {
+      background: var(--white);
+      color: var(--green-900);
+    }
+
+    button {
+      transition:
+        color .24s ease,
+        background-color .24s ease,
+        border-color .24s ease,
+        box-shadow .24s ease,
+        transform .24s ease,
+        filter .24s ease;
+    }
+
+    button:not(:disabled):hover {
+      filter: brightness(1.07) saturate(1.12);
+    }
+
+    button:not(:disabled):not(.text-link):not(.eye-btn):not(.power-switch):not(.signin-row button):hover {
+      box-shadow: 0 5px 15px rgba(24, 112, 74, .16);
+    }
+
+    button:not(:disabled):active {
+      filter: brightness(.94) saturate(1.08);
+      transform: scale(.98);
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgba(35, 134, 91, .38);
+      outline-offset: 3px;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .shell { display: block; }
+      .sidebar { min-height: 72px; padding: 10px 20px; gap: 12px; flex-wrap: nowrap; }
+      .brand { flex: 1 1 auto; justify-content: flex-start; padding: 0; border: 0; }
+      .brand-name { display: block; font-size: 13px; white-space: normal; }
+      .brand-name span { display: none; }
+      .sidebar-footer { display: none; }
+      .sidebar-nav { right: 20px; }
+      .sidebar-nav .nav-item { width: 100%; justify-content: flex-start; }
+      .main { padding: 22px 24px 32px; }
+      .hero { grid-template-columns: minmax(420px, 760px); }
+      .welcome-panel { padding: 38px 32px; }
+      .welcome-stats { left: 32px; right: 32px; }
+    }
+
+    @media (max-width: 760px) {
+      .shell { display: block; }
+      .sidebar {
+        min-height: 68px;
+        padding: 10px 16px;
+        flex-direction: row;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .brand {
+        flex: 1 1 auto;
+        padding: 0;
+        border: 0;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      .crest { width: 42px; height: 42px; flex-basis: 42px; font-size: 18px; }
+      .brand-name { display: block; font-size: 11px; line-height: 1.25; max-width: 240px; }
+      .menu-btn { width: 40px; height: 40px; flex-basis: 40px; }
+      .sidebar-nav { right: 16px; }
+      .main { padding: 14px 14px 24px; }
+      .topbar { min-height: 38px; }
+      .topbar-title { font-size: 11px; }
+      .topbar-actions { gap: 10px; }
+      .hero { display: block; margin-top: 8px; }
+      .welcome-panel {
+        min-height: 230px;
+        border-radius: 14px;
+        padding: 28px 24px;
+        margin-bottom: 14px;
+      }
+      .welcome-panel h1 { margin: 14px 0 10px; font-size: 34px; }
+      .welcome-panel p { font-size: 13px; line-height: 1.55; max-width: 520px; }
+      .welcome-stats { display: none; }
+      .form-card {
+        min-height: 0;
+        border-radius: 14px;
+        padding: 22px 18px 24px;
+      }
+      .admin-panel {
+        min-height: 0;
+        border-radius: 14px;
+        padding: 22px 18px 24px;
+      }
+      .admin-password-reset-form { grid-template-columns: 1fr; }
+      .report-panel {
+        min-height: 0;
+        border-radius: 14px;
+        padding: 22px 18px 24px;
+      }
+      .teacher-panel {
+        min-height: 0;
+        border-radius: 14px;
+        padding: 22px 18px 24px;
+      }
+      .teacher-form {
+        grid-template-columns: 1fr;
+      }
+      .marks-grid {
+        grid-template-columns: 1fr;
+      }
+      .student-info {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .admin-summary {
+        grid-template-columns: repeat(3, minmax(90px, 1fr));
+        overflow-x: auto;
+      }
+      .form-heading h2 { font-size: 23px; }
+    }
+
+    @media (max-width: 500px) {
+      .secure span { display: none; }
+      .welcome-panel { min-height: 205px; }
+      .welcome-panel h1 { font-size: 29px; }
+      .welcome-panel p { max-width: 310px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .role-tabs { gap: 4px; }
+      .role-tab { font-size: 11px; min-height: 42px; }
+      .form-options { align-items: flex-start; }
+      .toast { left: 14px; right: 14px; bottom: 14px; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="intro-screen" id="introScreen" aria-labelledby="introTitle">
+    <div class="power-gate" id="powerGate">
+      <div class="intro-crest" aria-hidden="true">SIL</div>
+      <p class="power-school-name">ST IGNATIUS OF LOYOLA<br>BOARDING SECONDARY SCHOOL</p>
+      <p class="intro-motto">With God's help</p>
+      <p class="power-status" id="powerStatus">School portal is off</p>
+      <button class="power-switch" id="powerSwitch" type="button" role="switch" aria-checked="false">
+        <span class="power-track" aria-hidden="true">
+          <span class="power-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 3v9"/>
+              <path d="M6.3 6.3a8 8 0 1 0 11.4 0"/>
+            </svg>
+          </span>
+        </span>
+        <span id="powerSwitchLabel">Press to switch on</span>
+      </button>
+    </div>
+
+    <div class="intro-card" id="introCard" hidden>
+      <div class="intro-crest" aria-hidden="true">SIL</div>
+      <h1 id="introTitle" aria-label="Hi, welcome to ST IGNATIUS OF LOYOLA BOARDING SECONDARY SCHOOL">
+        <span id="typingGreeting"></span><span class="typing-cursor" id="greetingCursor" aria-hidden="true"></span>
+      </h1>
+      <p class="intro-school-name" aria-label="ST IGNATIUS OF LOYOLA BOARDING SECONDARY SCHOOL">
+        <span id="introSchoolName"></span><span class="typing-cursor" id="schoolCursor" aria-hidden="true" hidden></span>
+      </p>
+      <p class="intro-motto">With God's help</p>
+
+      <div class="animation-stage" aria-hidden="true">
+        <svg viewBox="0 0 500 190" role="presentation">
+          <defs>
+            <linearGradient id="uniformGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#27865e"/>
+              <stop offset="1" stop-color="#12583d"/>
+            </linearGradient>
+            <linearGradient id="skinGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d69670"/>
+              <stop offset="1" stop-color="#a96243"/>
+            </linearGradient>
+            <linearGradient id="bagGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e4a948"/>
+              <stop offset="1" stop-color="#b97522"/>
+            </linearGradient>
+          </defs>
+          <path d="M25 168H475" stroke="#cbdcd1" stroke-width="3" stroke-linecap="round"/>
+          <g class="walker-shadow">
+            <ellipse cx="76" cy="166" rx="38" ry="5" fill="#103c2c" opacity=".14"/>
+          </g>
+          <g class="bag-carrier">
+            <g class="bag-drop">
+              <g class="bag-shake">
+                <path d="M13 82Q13 75 20 75H39Q47 75 47 83V110Q47 114 43 114H17Q13 114 13 110Z" fill="url(#bagGradient)" stroke="#9e671f" stroke-width="2"/>
+                <path d="M20 78V73Q30 64 40 73V78" fill="none" stroke="#9e671f" stroke-width="4" stroke-linecap="round"/>
+                <path d="M18 94Q30 89 42 94V108H18Z" fill="#d28d2e" stroke="#a76b20" stroke-width="1.5"/>
+                <path d="M20 96H40M30 93V101" stroke="#f9e7c7" stroke-width="2" stroke-linecap="round"/>
+                <path d="M15 83L19 83M43 83L46 83" stroke="#f5d395" stroke-width="2"/>
+                <circle cx="30" cy="106" r="1.5" fill="#fff1d2"/>
+              </g>
+            </g>
+          </g>
+          <g class="walker">
+            <g class="walk-leg-back">
+              <path d="M66 101L57 132L47 156" fill="none" stroke="#263b32" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M47 155Q42 159 37 162Q35 165 40 166H56Q60 164 56 160L51 155Z" fill="#f3f4ea" stroke="#153c2c" stroke-width="2"/>
+              <path d="M38 163H57" stroke="#18704a" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g class="walk-arm-back">
+              <path d="M62 66L53 82" fill="none" stroke="#15583b" stroke-width="11" stroke-linecap="round"/>
+              <path d="M53 82L50 93L57 102" fill="none" stroke="url(#skinGradient)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="57" cy="103" r="4" fill="#b9774f"/>
+            </g>
+            <path d="M62 65Q74 58 87 65L97 103Q76 112 52 103Z" fill="url(#uniformGradient)" stroke="#124b35" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M67 63L74 73L82 63L86 71L80 99H68L62 71Z" fill="#f5f2e7" stroke="#d9e0d5" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M72 73L77 73L79 91L75 96L70 91Z" fill="#c98a31"/>
+            <path d="M63 70L70 76L66 82L60 75M85 70L79 76L83 82L89 75" fill="#1e754f" stroke="#d4e9dc" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="87" cy="91" r="2" fill="#f0cf83"/>
+            <circle cx="87" cy="99" r="2" fill="#f0cf83"/>
+            <path d="M67 102H84" stroke="#d7e8dc" stroke-width="2" stroke-linecap="round"/>
+            <path d="M68 57Q74 62 81 57L82 66Q74 71 67 66Z" fill="url(#skinGradient)"/>
+            <path d="M74 25C84 25 91 33 90 43L88 49Q86 59 75 60Q64 59 61 49L59 42Q58 28 70 25Z" fill="url(#skinGradient)" stroke="#92583e" stroke-width="1.2"/>
+            <path d="M59 42Q57 28 68 23Q82 19 89 29Q93 35 89 44L85 39Q79 41 73 37Q68 35 64 39L62 46Z" fill="#30231f"/>
+            <path d="M63 35Q69 23 82 26" fill="none" stroke="#49322a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M66 43Q69 41 72 43M78 43Q81 41 84 43" fill="none" stroke="#50352b" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="69" cy="46" rx="1.5" ry="2" fill="#332820"/>
+            <ellipse cx="81" cy="46" rx="1.5" ry="2" fill="#332820"/>
+            <path d="M74 46L72 50L75 51" fill="none" stroke="#92583e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M70 54Q75 58 80 53" fill="none" stroke="#743b32" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="64" cy="50" r="2.5" fill="#de8f7c" opacity=".45"/>
+            <circle cx="85" cy="50" r="2.5" fill="#de8f7c" opacity=".45"/>
+            <g class="walk-arm-front">
+              <path d="M88 66L97 82" fill="none" stroke="#15583b" stroke-width="11" stroke-linecap="round"/>
+              <path d="M97 82L101 93L94 102" fill="none" stroke="url(#skinGradient)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="94" cy="103" r="4" fill="#b9774f"/>
+            </g>
+            <g class="walk-leg-front">
+              <path d="M82 101L91 132L103 156" fill="none" stroke="#263b32" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M103 155Q108 159 114 162Q117 165 112 166H97Q93 164 97 160L100 155Z" fill="#f3f4ea" stroke="#153c2c" stroke-width="2"/>
+              <path d="M96 163H115" stroke="#18704a" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="intro-options" id="introChoices" hidden>
+        <h2>Choose how to continue</h2>
+        <div class="intro-choice-grid">
+          <button class="intro-choice" id="studentEntryBtn" type="button">Student</button>
+          <button class="intro-choice" id="staffEntryBtn" type="button">Teacher / Admin</button>
+        </div>
+      </div>
+
+      <section class="intro-auth" id="staffGate" hidden>
+        <h2 id="staffGateTitle">Teacher &amp; Admin access</h2>
+        <p id="staffGateDescription">Enter the shared school access password to continue.</p>
+        <form id="staffGateForm">
+          <div class="field">
+            <label for="sharedAccessPassword" id="sharedPasswordLabel">General access password</label>
+            <input id="sharedAccessPassword" type="password" minlength="8" autocomplete="current-password" required>
+          </div>
+          <div class="field" id="confirmPasswordField" hidden>
+            <label for="confirmAccessPassword">Confirm shared password</label>
+            <input id="confirmAccessPassword" type="password" minlength="8" autocomplete="new-password">
+          </div>
+          <p class="demo-warning">Demo access only: this shared password is stored in this browser and does not securely protect accounts. Do not use a private or reused password.</p>
+          <div class="intro-actions">
+            <button class="intro-back" id="gateBackBtn" type="button">Back</button>
+            <button class="submit-btn" id="gateSubmitBtn" type="submit">Continue</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="intro-auth" id="staffRoleChoices" hidden>
+        <h2>Select your portal</h2>
+        <p>Choose the account type you want to register or sign in with.</p>
+        <div class="intro-choice-grid">
+          <button class="intro-choice" type="button" data-staff-role="teacher">Teacher</button>
+          <button class="intro-choice" type="button" data-staff-role="admin">Admin</button>
+        </div>
+        <div class="intro-actions">
+          <button class="intro-back" id="staffRolesBackBtn" type="button">Back</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <div class="shell" id="portalShell" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="crest" aria-hidden="true">SIL</div>
+        <p class="brand-name">ST IGNATIUS OF LOYOLA<br>BOARDING SECONDARY SCHOOL<span>WITH GOD'S HELP</span></p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button class="nav-item active" type="button" aria-label="Portal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Portal</span>
+        </button>
+        <button class="nav-item" type="button" aria-label="Student information">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+          <span>Profiles</span>
+        </button>
+        <button class="nav-item" type="button" aria-label="Documents">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v5h5M9 12h7M9 16h7"/></svg>
+          <span>Documents</span>
+        </button>
+        <button class="nav-item" type="button" aria-label="Help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-1 .5-1 1.2-1 2.2M12 17h.01"/></svg>
+          <span>Help</span>
+        </button>
+      </nav>
+
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">School Information Portal</div>
+        <div class="topbar-actions">
+          <button class="text-link" id="changePortalBtn" type="button">Change portal</button>
+          <div class="secure"><span class="secure-dot"></span><span>Local demo portal</span></div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <article class="form-card">
+          <div class="form-heading">
+            <div>
+              <h2 id="formTitle">Student Registration</h2>
+              <p id="formSubtitle">Create a student account to begin enrollment</p>
+            </div>
+            <div class="step" id="formStep">NEW ACCOUNT</div>
+          </div>
+
+          <div class="role-tabs" role="tablist" aria-label="Registration type">
+            <button class="role-tab active" type="button" role="tab" aria-selected="true" data-role="student">Student</button>
+            <button class="role-tab" type="button" role="tab" aria-selected="false" data-role="teacher">Teacher</button>
+            <button class="role-tab" type="button" role="tab" aria-selected="false" data-role="admin">Admin</button>
+          </div>
+
+          <form id="registrationForm" class="form-grid">
+            <div class="field" id="firstNameField">
+              <label for="firstName">First name</label>
+              <input id="firstName" name="firstName" type="text" placeholder="Enter first name" autocomplete="given-name" required>
+            </div>
+            <div class="field" id="lastNameField">
+              <label for="lastName">Last name</label>
+              <input id="lastName" name="lastName" type="text" placeholder="Enter last name" autocomplete="family-name" required>
+            </div>
+            <div class="field full" id="emailField" hidden>
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" placeholder="name@school.edu" autocomplete="email">
+            </div>
+            <div class="field" id="studentIdField">
+              <label for="studentId">Student ID</label>
+              <input id="studentId" name="studentId" type="text" placeholder="e.g. SIL-2026-001" required>
+            </div>
+            <div class="field" id="gradeField">
+              <label for="grade">Class / Grade</label>
+              <select id="grade" name="grade" required>
+                <option value="">Select class</option>
+                <option>Form 1</option>
+                <option>Form 2</option>
+                <option>Form 3</option>
+                <option>Form 4</option>
+              </select>
+            </div>
+            <div class="field full" id="passwordField">
+              <label for="password" id="passwordLabel">Create password</label>
+              <div class="password-wrap">
+                <input id="password" name="password" type="password" placeholder="4-15 characters" minlength="4" maxlength="15" autocomplete="new-password" required>
+                <button class="eye-btn" type="button" aria-label="Show password">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="form-options" id="termsRow">
+              <label class="check">
+                <input type="checkbox" required>
+                <span>I agree to the school terms</span>
+              </label>
+              <button class="text-link" type="button">Need help?</button>
+            </div>
+            <button class="submit-btn" type="submit">Create Student Account</button>
+            <div class="signin-row" id="signinRow">Already registered? <button type="button" id="signinBtn">Sign in</button></div>
+            <div class="signin-row student-exit-row">
+              <button class="exit-btn" id="studentExitBtn" type="button">Exit Portal</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="admin-panel" id="adminPanel" hidden>
+          <div class="admin-header">
+            <div>
+              <h2>Admin Dashboard</h2>
+              <p>Review registrations, results, and school accounts stored in this browser</p>
+            </div>
+            <button class="logout-btn" id="logoutBtn" type="button">Sign out</button>
+          </div>
+
+          <div class="admin-summary">
+            <div class="summary-card"><strong id="studentCount">0</strong><span>Registered students</span></div>
+            <div class="summary-card"><strong id="pendingCount">0</strong><span>Pending teachers</span></div>
+            <div class="summary-card"><strong id="teacherCount">0</strong><span>Approved teachers</span></div>
+          </div>
+
+          <section class="admin-performance" aria-live="polite">
+            <div>
+              <h3>Best Performing Class</h3>
+              <p id="bestClassResult">No marks entered for this term yet.</p>
+            </div>
+            <div class="field">
+              <label for="dashboardTerm">Term</label>
+              <select id="dashboardTerm">
+                <option value="term1">Term 1</option>
+                <option value="term2">Term 2</option>
+                <option value="term3">Term 3</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="admin-tools" aria-label="Portal reset controls">
+            <div class="field">
+              <label for="resetTerm">Reset marks for term</label>
+              <select id="resetTerm">
+                <option value="term1">Term 1</option>
+                <option value="term2">Term 2</option>
+                <option value="term3">Term 3</option>
+              </select>
+            </div>
+            <button class="danger-btn" id="resetTermBtn" type="button">Reset Selected Term</button>
+            <button class="danger-btn" id="resetPortalBtn" type="button">Reset Portal (keep admins)</button>
+            <button class="danger-btn" id="deleteStudentsBtn" type="button">Delete All Students</button>
+            <button class="danger-btn" id="deleteTeachersBtn" type="button">Delete All Teachers</button>
+          </section>
+
+          <section class="admin-section" aria-labelledby="accessPasswordSectionTitle">
+            <h3 id="accessPasswordSectionTitle">Change Shared Access Password</h3>
+            <p class="admin-password-reset-note">Send a 6-digit reset code to the configured school admin inbox. The code expires in 10 minutes. Changing this password updates this browser only.</p>
+            <button class="submit-btn" id="requestAccessResetBtn" type="button">Send reset code</button>
+            <form class="admin-password-reset-form" id="adminPasswordResetForm" hidden>
+              <div class="field">
+                <label for="accessResetCode">Email reset code</label>
+                <input id="accessResetCode" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code" required>
+              </div>
+              <div class="field">
+                <label for="newSharedAccessPassword">New shared password</label>
+                <input id="newSharedAccessPassword" type="password" minlength="8" maxlength="64" autocomplete="new-password" placeholder="8-64 characters" required>
+              </div>
+              <div class="field full">
+                <label for="confirmNewSharedAccessPassword">Confirm new password</label>
+                <input id="confirmNewSharedAccessPassword" type="password" minlength="8" maxlength="64" autocomplete="new-password" placeholder="Enter it again" required>
+              </div>
+              <button class="submit-btn" id="confirmAccessResetBtn" type="submit">Verify code and change password</button>
+            </form>
+          </section>
+
+          <section class="admin-section">
+            <h3>Registered Students</h3>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Student ID</th><th>Name</th><th>Class</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="studentTable"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-section">
+            <h3>Teacher Approvals</h3>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Employee ID</th><th>Name</th><th>Department</th><th>Status / Action</th></tr></thead>
+                <tbody id="teacherTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </article>
+
+        <article class="teacher-panel" id="teacherPanel" hidden>
+          <div class="report-header">
+            <div>
+              <h2>Teacher Marks Entry</h2>
+              <p id="teacherWelcome">Enter student marks for Terms 1–3</p>
+            </div>
+            <button class="logout-btn" id="teacherLogoutBtn" type="button">Sign out</button>
+          </div>
+
+          <form class="teacher-form" id="marksForm">
+            <div class="field">
+              <label for="teacherClass">Class</label>
+              <select id="teacherClass" required>
+                <option value="">Select class</option>
+                <option>Form 1</option>
+                <option>Form 2</option>
+                <option>Form 3</option>
+                <option>Form 4</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="teacherSubject">Subject</label>
+              <select id="teacherSubject" required>
+                <option value="">Select subject</option>
+                <option>English</option>
+                <option>Mathematics</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>Biology</option>
+                <option>History</option>
+                <option>Geography</option>
+                <option>Bible knowledge</option>
+                <option>French</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="marksStudentId">Student ID</label>
+              <input id="marksStudentId" type="text" placeholder="Enter the registered student ID" required>
+            </div>
+            <div class="field">
+              <label for="marksTerm">Term</label>
+              <select id="marksTerm" required>
+                <option value="">Select term</option>
+                <option value="term1">Term 1</option>
+                <option value="term2">Term 2</option>
+                <option value="term3">Term 3</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="subjectMark">Mark</label>
+              <input id="subjectMark" type="number" min="0" max="100" placeholder="0-100" required>
+            </div>
+            <button class="submit-btn" type="submit">Save Student Marks</button>
+          </form>
+        </article>
+
+        <article class="report-panel" id="reportPanel" hidden>
+          <div class="report-header">
+            <div>
+              <h2>Student Report Card</h2>
+              <p>2026-2027 Academic Year</p>
+            </div>
+            <button class="logout-btn" id="studentLogoutBtn" type="button">Sign out</button>
+            <button class="exit-btn" id="studentReportExitBtn" type="button">Exit Portal</button>
+          </div>
+
+          <div class="student-info">
+            <div><span>Student</span><strong id="reportStudentName">-</strong></div>
+            <div><span>Student ID</span><strong id="reportStudentId">-</strong></div>
+            <div><span>Class</span><strong id="reportClass">-</strong></div>
+            <div>
+              <span>Term</span>
+              <strong>
+                <select id="reportTerm" aria-label="Select report term">
+                  <option value="term1">Term 1</option>
+                  <option value="term2">Term 2</option>
+                  <option value="term3">Term 3</option>
+                </select>
+              </strong>
+            </div>
+            <div id="bestSixCard" hidden><span>Best 6 Points</span><strong id="bestSixPoints">-</strong></div>
+          </div>
+
+          <div class="report-table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr><th>Subject</th><th>Mark</th><th>Grade / Points</th></tr>
+              </thead>
+              <tbody id="reportTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SUPABASE_URL = "https://qoweplkzlnrkcorqbtmf.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_k5xS7ZKuNKBGGk0-2DS7fQ_eIwY7flc";
+
+    async function callSupabaseRpc(functionName, params = {}) {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${functionName}`, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(params)
+      });
+
+      const text = await response.text();
+      let result = null;
+      if (text) {
+        try {
+          result = JSON.parse(text);
+        } catch {
+          throw new Error("The Supabase server returned an invalid response.");
+        }
+      }
+      if (!response.ok) {
+        throw new Error(result?.message || result?.error || "Supabase request failed.");
+      }
+      return result;
+    }
+
+    const introScreen = document.getElementById("introScreen");
+    const introCard = document.querySelector(".intro-card");
+    const powerGate = document.getElementById("powerGate");
+    const powerSwitch = document.getElementById("powerSwitch");
+    const powerStatus = document.getElementById("powerStatus");
+    const powerSwitchLabel = document.getElementById("powerSwitchLabel");
+    const introChoices = document.getElementById("introChoices");
+    const typingGreeting = document.getElementById("typingGreeting");
+    const introSchoolName = document.getElementById("introSchoolName");
+    const greetingCursor = document.getElementById("greetingCursor");
+    const schoolCursor = document.getElementById("schoolCursor");
+    const staffGate = document.getElementById("staffGate");
+    const staffRoleChoices = document.getElementById("staffRoleChoices");
+    const portalShell = document.getElementById("portalShell");
+    const sharedPasswordInput = document.getElementById("sharedAccessPassword");
+    const confirmPasswordInput = document.getElementById("confirmAccessPassword");
+    const confirmPasswordField = document.getElementById("confirmPasswordField");
+    const staffGateForm = document.getElementById("staffGateForm");
+    const staffGateTitle = document.getElementById("staffGateTitle");
+    const staffGateDescription = document.getElementById("staffGateDescription");
+    const sharedPasswordLabel = document.getElementById("sharedPasswordLabel");
+    const gateSubmitBtn = document.getElementById("gateSubmitBtn");
+    const introPanels = [introChoices, staffGate, staffRoleChoices];
+    const sharedPasswordKey = "silDemoSharedAccessPassword";
+    const requestAccessResetBtn = document.getElementById("requestAccessResetBtn");
+    const adminPasswordResetForm = document.getElementById("adminPasswordResetForm");
+    const accessResetCodeInput = document.getElementById("accessResetCode");
+    const newSharedAccessPasswordInput = document.getElementById("newSharedAccessPassword");
+    const confirmNewSharedAccessPasswordInput = document.getElementById("confirmNewSharedAccessPassword");
+
+    const roleConfig = {
+      student: {
+        title: "Student Registration",
+        subtitle: "Create a student account to begin enrollment",
+        idLabel: "Student ID",
+        idPlaceholder: "e.g. SIL-2026-001",
+        gradeLabel: "Class / Grade",
+        button: "Create Student Account"
+      },
+      teacher: {
+        title: "Teacher Registration",
+        subtitle: "Create a staff account for teaching services",
+        idLabel: "Employee ID",
+        idPlaceholder: "e.g. STF-2026-024",
+        gradeLabel: "Department",
+        button: "Create Teacher Account"
+      },
+      admin: {
+        title: "Administrator Registration",
+        subtitle: "Create an authorized school administration account",
+        idLabel: "Admin ID",
+        idPlaceholder: "e.g. ADM-2026-001",
+        gradeLabel: "Administrative Role",
+        button: "Create Admin Account"
+      }
+    };
+
+    const tabs = document.querySelectorAll(".role-tab");
+    const title = document.getElementById("formTitle");
+    const subtitle = document.getElementById("formSubtitle");
+    const studentId = document.getElementById("studentId");
+    const studentIdField = document.getElementById("studentIdField");
+    const grade = document.getElementById("grade");
+    const emailField = document.getElementById("emailField");
+    const email = document.getElementById("email");
+    const firstNameField = document.getElementById("firstNameField");
+    const lastNameField = document.getElementById("lastNameField");
+    const gradeField = document.getElementById("gradeField");
+    const termsRow = document.getElementById("termsRow");
+    const passwordField = document.getElementById("passwordField");
+    const passwordLabel = document.getElementById("passwordLabel");
+    const signinRow = document.getElementById("signinRow");
+    const formStep = document.getElementById("formStep");
+    const studentIdLabel = document.querySelector('label[for="studentId"]');
+    const gradeLabel = document.querySelector('label[for="grade"]');
+    const submitBtn = document.querySelector("#registrationForm .submit-btn");
+    const form = document.getElementById("registrationForm");
+    const password = document.getElementById("password");
+    const eyeBtn = document.querySelector(".eye-btn");
+    const toast = document.getElementById("toast");
+    const formCard = document.querySelector(".form-card");
+    const adminPanel = document.getElementById("adminPanel");
+    const teacherPanel = document.getElementById("teacherPanel");
+    const reportPanel = document.getElementById("reportPanel");
+    const hero = document.querySelector(".hero");
+    const sidebar = document.querySelector(".sidebar");
+    const menuBtn = document.getElementById("menuBtn");
+    let isSignIn = false;
+
+    function showIntroPanel(panel) {
+      introPanels.forEach((introPanel) => {
+        introPanel.hidden = introPanel !== panel;
+      });
+      introCard.classList.toggle("has-step", panel !== introChoices);
+    }
+
+    function configureStaffGate() {
+      const passwordExists = Boolean(localStorage.getItem(sharedPasswordKey));
+      confirmPasswordField.hidden = passwordExists;
+      confirmPasswordInput.required = !passwordExists;
+      sharedPasswordInput.autocomplete = passwordExists ? "current-password" : "new-password";
+      sharedPasswordLabel.textContent = passwordExists
+        ? "General access password"
+        : "Create general access password";
+      staffGateTitle.textContent = passwordExists
+        ? "Teacher & Admin access"
+        : "Create shared access password";
+      staffGateDescription.textContent = passwordExists
+        ? "Enter the shared school access password to continue."
+        : "Create a demo passcode for this browser, then choose Teacher or Admin.";
+      gateSubmitBtn.textContent = passwordExists ? "Continue" : "Create password";
+      sharedPasswordInput.value = "";
+      confirmPasswordInput.value = "";
+      showIntroPanel(staffGate);
+    }
+
+    function enterPortal(role) {
+      introScreen.hidden = true;
+      portalShell.hidden = false;
+      portalShell.classList.toggle("student-only", role === "student");
+      sidebar.classList.remove("nav-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      formCard.hidden = false;
+      adminPanel.hidden = true;
+      teacherPanel.hidden = true;
+      reportPanel.hidden = true;
+      hero.classList.remove("admin-view", "teacher-view", "student-view");
+      isSignIn = false;
+      form.reset();
+
+      tabs.forEach((tab) => {
+        tab.hidden = role === "student"
+          ? tab.dataset.role !== "student"
+          : tab.dataset.role === "student";
+      });
+      setActiveRole(role);
+    }
+
+    function setActiveRole(role) {
+      tabs.forEach((tab) => {
+        const selected = tab.dataset.role === role;
+        tab.classList.toggle("active", selected);
+        tab.setAttribute("aria-selected", String(selected));
+      });
+      updateView();
+    }
+
+    function returnToIntro() {
+      portalShell.hidden = true;
+      portalShell.classList.remove("student-only");
+      tabs.forEach((tab) => { tab.hidden = true; });
+      introScreen.hidden = false;
+      showIntroPanel(introChoices);
+    }
+
+    function exitStudentPortal() {
+      form.reset();
+      portalShell.hidden = true;
+      portalShell.classList.remove("student-only");
+      sidebar.classList.remove("nav-open");
+      tabs.forEach((tab) => { tab.hidden = true; });
+
+      introScreen.hidden = false;
+      introCard.hidden = true;
+      introCard.classList.remove("animation-started", "has-step");
+      introPanels.forEach((panel) => { panel.hidden = true; });
+      typingGreeting.textContent = "";
+      introSchoolName.textContent = "";
+      greetingCursor.hidden = false;
+      schoolCursor.hidden = true;
+
+      powerGate.hidden = false;
+      powerGate.classList.remove("is-on");
+      powerStatus.textContent = "School portal is off";
+      powerSwitchLabel.textContent = "Press to switch on";
+      powerSwitch.disabled = false;
+      powerSwitch.setAttribute("aria-checked", "false");
+      powerSwitch.setAttribute("aria-label", "Switch on school portal");
+    }
+
+    function revealIntroChoices() {
+      if (!introScreen.hidden) introChoices.hidden = false;
+    }
+
+    function typeText(element, text, delay, onComplete) {
+      let position = 0;
+      element.textContent = "";
+      const timer = window.setInterval(() => {
+        position += 1;
+        element.textContent = text.slice(0, position);
+        if (position >= text.length) {
+          window.clearInterval(timer);
+          if (onComplete) onComplete();
+        }
+      }, delay);
+    }
+
+    function eraseText(element, delay, onComplete) {
+      const timer = window.setInterval(() => {
+        element.textContent = element.textContent.slice(0, -1);
+        if (!element.textContent.length) {
+          window.clearInterval(timer);
+          if (onComplete) onComplete();
+        }
+      }, delay);
+    }
+
+    const welcomeText = "ST IGNATIUS OF LOYOLA BOARDING SECONDARY SCHOOL";
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function startWelcomeSequence() {
+      if (reducedMotion) {
+        typingGreeting.textContent = "Welcome to";
+        introSchoolName.textContent = welcomeText;
+        greetingCursor.hidden = true;
+        revealIntroChoices();
+        return;
+      }
+
+      typeText(typingGreeting, "Hi", 105, () => {
+        window.setTimeout(() => {
+          eraseText(typingGreeting, 75, () => {
+            window.setTimeout(() => {
+              typeText(typingGreeting, "Welcome to", 85, () => {
+                window.setTimeout(() => {
+                  greetingCursor.hidden = true;
+                  schoolCursor.hidden = false;
+                  typeText(introSchoolName, welcomeText, 38);
+                }, 220);
+              });
+            }, 180);
+          });
+        }, 650);
+      });
+      window.setTimeout(revealIntroChoices, 4900);
+    }
+
+    powerSwitch.addEventListener("click", () => {
+      powerGate.classList.add("is-on");
+      powerSwitch.setAttribute("aria-checked", "true");
+      powerSwitch.setAttribute("aria-label", "Portal switched on");
+      powerSwitch.disabled = true;
+      powerStatus.textContent = "Starting school portal";
+      powerSwitchLabel.textContent = "Starting...";
+
+      window.setTimeout(() => {
+        powerGate.hidden = true;
+        introCard.hidden = false;
+        introCard.classList.add("animation-started");
+        startWelcomeSequence();
+      }, 300);
+    });
+
+    document.getElementById("studentEntryBtn").addEventListener("click", () => {
+      enterPortal("student");
+    });
+
+    document.getElementById("staffEntryBtn").addEventListener("click", configureStaffGate);
+    document.getElementById("gateBackBtn").addEventListener("click", () => {
+      showIntroPanel(introChoices);
+    });
+    document.getElementById("staffRolesBackBtn").addEventListener("click", configureStaffGate);
+    document.querySelectorAll("[data-staff-role]").forEach((button) => {
+      button.addEventListener("click", () => enterPortal(button.dataset.staffRole));
+    });
+
+    staffGateForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const savedPassword = localStorage.getItem(sharedPasswordKey);
+
+      if (!savedPassword) {
+        if (sharedPasswordInput.value !== confirmPasswordInput.value) {
+          showToast("The passwords do not match.");
+          return;
+        }
+        localStorage.setItem(sharedPasswordKey, sharedPasswordInput.value);
+        showToast("Demo access password created for this browser.");
+      } else if (sharedPasswordInput.value !== savedPassword) {
+        showToast("Incorrect shared access password.");
+        return;
+      }
+
+      sharedPasswordInput.value = "";
+      confirmPasswordInput.value = "";
+      showIntroPanel(staffRoleChoices);
+    });
+
+    document.getElementById("changePortalBtn").addEventListener("click", returnToIntro);
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = sidebar.classList.toggle("nav-open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    });
+
+    document.querySelectorAll(".nav-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        sidebar.classList.remove("nav-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open navigation");
+      });
+    });
+
+    function getAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem("silAccounts") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveAccounts(accounts) {
+      localStorage.setItem("silAccounts", JSON.stringify(accounts));
+    }
+
+    function getMarks() {
+      try {
+        return JSON.parse(localStorage.getItem("silMarks") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveMarks(marks) {
+      localStorage.setItem("silMarks", JSON.stringify(marks));
+    }
+
+    async function deleteAccountsByRole(role) {
+      const accounts = getAccounts();
+      const matchingAccounts = accounts.filter((account) => account.role === role);
+      if (!matchingAccounts.length) {
+        showToast("There are no " + role + " accounts to delete.");
+        return;
+      }
+
+      const roleLabel = role === "student" ? "students" : "teachers";
+      if (!window.confirm("Delete all " + matchingAccounts.length + " " + roleLabel + "? This cannot be undone.")) {
+        return;
+      }
+
+      try {
+        const result = await callSupabaseRpc("delete_accounts_by_role", { p_role: role });
+        if (!result?.ok) {
+          showToast(result?.error || "Accounts could not be deleted.");
+          return;
+        }
+      } catch (error) {
+        showToast(error.message);
+        return;
+      }
+      saveAccounts(accounts.filter((account) => account.role !== role));
+      renderAdminDashboard();
+      showToast("All " + roleLabel + " have been deleted.");
+    }
+
+    async function deleteStudentAndMarks(accountId) {
+      const accounts = getAccounts();
+      const student = accounts.find((account) =>
+        account.role === "student" && account.id === accountId
+      );
+      if (!student || !window.confirm("Delete this student and their marks? This cannot be undone.")) {
+        return;
+      }
+
+      try {
+        const result = await callSupabaseRpc("delete_school_account", {
+          p_role: "student",
+          p_external_id: accountId
+        });
+        if (!result?.ok) {
+          showToast(result?.error || "Student could not be deleted.");
+          return;
+        }
+      } catch (error) {
+        showToast(error.message);
+        return;
+      }
+      saveAccounts(accounts.filter((account) => account !== student));
+      saveMarks(getMarks().filter((item) =>
+        item.studentId.toLowerCase() !== student.id.toLowerCase()
+      ));
+      renderAdminDashboard();
+      showToast("Student and their marks have been deleted.");
+    }
+
+    async function resetPortalData() {
+      const accounts = getAccounts();
+      const nonAdminCount = accounts.filter((account) =>
+        account.role === "student" || account.role === "teacher"
+      ).length;
+      if (!window.confirm(
+        "Reset portal data? This permanently deletes " + nonAdminCount +
+        " student/teacher accounts and all marks. Admin accounts will be kept."
+      )) {
+        return;
+      }
+
+      try {
+        const result = await callSupabaseRpc("reset_school_portal_keep_admins");
+        if (!result?.ok) {
+          showToast(result?.error || "Portal could not be reset.");
+          return;
+        }
+      } catch (error) {
+        showToast(error.message);
+        return;
+      }
+      saveAccounts(accounts.filter((account) => account.role === "admin"));
+      saveMarks([]);
+      renderAdminDashboard();
+      showToast("Portal data reset. Admin accounts were kept.");
+    }
+
+    async function resetSelectedTerm() {
+      const selectedTerm = document.getElementById("resetTerm").value;
+      const termLabel = selectedTerm.replace("term", "Term ");
+      if (!window.confirm("Clear all marks for " + termLabel + "? Subject records will be kept.")) {
+        return;
+      }
+
+      let clearedCount = 0;
+      try {
+        const result = await callSupabaseRpc("reset_marks_for_term", { p_term: selectedTerm });
+        if (!result?.ok) {
+          showToast(result?.error || "Term marks could not be reset.");
+          return;
+        }
+        clearedCount = result.deleted || 0;
+      } catch (error) {
+        showToast(error.message);
+        return;
+      }
+      const marks = getMarks();
+      marks.forEach((item) => delete item[selectedTerm]);
+      saveMarks(marks);
+      renderAdminDashboard();
+      showToast(clearedCount + " " + termLabel + " marks cleared.");
+    }
+
+    async function renderAdminDashboard() {
+      let accounts = getAccounts();
+      let marks = getMarks();
+      try {
+        const remoteAccounts = await callSupabaseRpc("list_school_accounts");
+        const remoteMarks = await callSupabaseRpc("list_student_marks");
+        if (Array.isArray(remoteAccounts)) {
+          accounts = remoteAccounts.map((account) => ({
+            id: account.external_id,
+            role: account.role,
+            firstName: account.first_name,
+            lastName: account.last_name,
+            email: account.email,
+            grade: account.grade,
+            status: account.status
+          }));
+        }
+        if (Array.isArray(remoteMarks)) {
+          const grouped = new Map();
+          remoteMarks.forEach((mark) => {
+            const key = `${mark.student_id}|${mark.student_class}|${mark.subject}`;
+            if (!grouped.has(key)) {
+              grouped.set(key, {
+                studentId: mark.student_id,
+                className: mark.student_class,
+                subject: mark.subject
+              });
+            }
+            grouped.get(key)[mark.term] = mark.mark;
+          });
+          marks = [...grouped.values()];
+        }
+      } catch (error) {
+        showToast("Showing browser data: " + error.message);
+      }
+      const students = accounts.filter((account) => account.role === "student");
+      const teachers = accounts.filter((account) => account.role === "teacher");
+      const approvedTeachers = teachers.filter((account) => account.status === "approved");
+      const pendingTeachers = teachers.filter((account) => account.status === "pending");
+
+      document.getElementById("studentCount").textContent = students.length;
+      document.getElementById("pendingCount").textContent = pendingTeachers.length;
+      document.getElementById("teacherCount").textContent = approvedTeachers.length;
+
+      const selectedTerm = document.getElementById("dashboardTerm").value;
+      const classTotals = {};
+      marks.forEach((item) => {
+        const student = students.find((account) =>
+          account.id.toLowerCase() === item.studentId.toLowerCase()
+        );
+        const mark = item[selectedTerm];
+        if (!student || !Number.isFinite(mark)) return;
+
+        const className = student.grade || item.className;
+        if (!classTotals[className]) classTotals[className] = { sum: 0, count: 0 };
+        classTotals[className].sum += mark;
+        classTotals[className].count += 1;
+      });
+
+      const classRankings = Object.entries(classTotals)
+        .map(([className, totals]) => ({
+          className,
+          average: totals.sum / totals.count
+        }))
+        .sort((a, b) => b.average - a.average);
+      const bestClassResult = document.getElementById("bestClassResult");
+      if (classRankings.length) {
+        const highestAverage = classRankings[0].average;
+        const tiedClasses = classRankings
+          .filter((item) => Math.abs(item.average - highestAverage) < 0.0001)
+          .map((item) => item.className);
+        bestClassResult.textContent =
+          tiedClasses.join(", ") + " — average " + highestAverage.toFixed(1) + "%";
+      } else {
+        bestClassResult.textContent = "No marks entered for this term yet.";
+      }
+
+      document.getElementById("studentTable").innerHTML = students.length
+        ? students.map((account) => `
+          <tr>
+            <td>${escapeHtml(account.id)}</td>
+            <td>${escapeHtml(account.firstName)} ${escapeHtml(account.lastName)}</td>
+            <td>${escapeHtml(account.grade)}</td>
+            <td><span class="status approved">Registered</span></td>
+            <td><button class="action-btn reject" type="button" data-action="delete-student" data-account-id="${escapeHtml(account.id)}">Delete</button></td>
+          </tr>`).join("")
+        : '<tr><td class="empty-row" colspan="5">No students registered yet</td></tr>';
+
+      document.getElementById("teacherTable").innerHTML = teachers.length
+        ? teachers.map((account) => `
+          <tr>
+            <td>${escapeHtml(account.id)}</td>
+            <td>${escapeHtml(account.firstName)} ${escapeHtml(account.lastName)}</td>
+            <td>${escapeHtml(account.grade)}</td>
+            <td>
+              ${account.status === "pending"
+                ? `<span class="status">Pending</span>
+                   <button class="action-btn" type="button" data-action="approve" data-account-id="${escapeHtml(account.id)}">Approve</button>
+                   <button class="action-btn reject" type="button" data-action="reject" data-account-id="${escapeHtml(account.id)}">Reject</button>`
+                : account.status === "approved"
+                  ? '<span class="status approved">Approved</span>'
+                  : '<span class="status">Rejected</span>'}
+              <button class="action-btn reject" type="button" data-action="delete-teacher" data-account-id="${escapeHtml(account.id)}">Delete</button>
+            </td>
+          </tr>`).join("")
+        : '<tr><td class="empty-row" colspan="4">No teachers registered yet</td></tr>';
+    }
+
+    function escapeHtml(value) {
+      const element = document.createElement("div");
+      element.textContent = value || "";
+      return element.innerHTML;
+    }
+
+    function openAdminDashboard() {
+      formCard.hidden = true;
+      adminPanel.hidden = false;
+      teacherPanel.hidden = true;
+      reportPanel.hidden = true;
+      hero.classList.add("admin-view");
+      renderAdminDashboard();
+    }
+
+    function openTeacherPanel(account) {
+      formCard.hidden = true;
+      adminPanel.hidden = true;
+      teacherPanel.hidden = false;
+      reportPanel.hidden = true;
+      hero.classList.remove("student-view");
+      hero.classList.add("teacher-view");
+      document.getElementById("teacherWelcome").textContent =
+        "Approved teacher: " + account.firstName + " " + account.lastName;
+    }
+
+    async function openStudentReport(account) {
+      formCard.hidden = true;
+      adminPanel.hidden = true;
+      teacherPanel.hidden = true;
+      reportPanel.hidden = false;
+      hero.classList.remove("teacher-view");
+      hero.classList.add("student-view");
+      document.getElementById("reportStudentName").textContent =
+        account.firstName + " " + account.lastName;
+      document.getElementById("reportStudentId").textContent = account.id;
+      document.getElementById("reportClass").textContent = account.grade;
+      try {
+        const remoteMarks = await callSupabaseRpc("list_student_marks");
+        if (Array.isArray(remoteMarks)) {
+          const grouped = new Map();
+          remoteMarks.forEach((mark) => {
+            if (mark.student_id.toLowerCase() !== account.id.toLowerCase()) return;
+            const key = `${mark.student_id}|${mark.student_class}|${mark.subject}`;
+            if (!grouped.has(key)) {
+              grouped.set(key, {
+                studentId: mark.student_id,
+                className: mark.student_class,
+                subject: mark.subject
+              });
+            }
+            grouped.get(key)[mark.term] = mark.mark;
+          });
+          saveMarks([...grouped.values()]);
+        }
+      } catch (error) {
+        showToast("Showing available report data: " + error.message);
+      }
+      renderStudentReport(account);
+    }
+
+    function gradeFor(mark, studentClass) {
+      if (studentClass === "Form 3" || studentClass === "Form 4") {
+        if (mark >= 90) return 1;
+        if (mark >= 80) return 2;
+        if (mark >= 70) return 3;
+        if (mark >= 60) return 4;
+        if (mark >= 50) return 5;
+        if (mark >= 40) return 6;
+        if (mark >= 35) return 7;
+        if (mark >= 30) return 8;
+        return 9;
+      }
+
+      if (mark >= 80) return "A";
+      if (mark >= 70) return "B";
+      if (mark >= 60) return "C";
+      if (mark >= 50) return "D";
+      if (mark >= 40) return "E";
+      return "F";
+    }
+
+    function renderStudentReport(account) {
+      const subjectMarks = getMarks().filter((item) =>
+        item.studentId.toLowerCase() === account.id.toLowerCase()
+      );
+      const tableBody = document.getElementById("reportTableBody");
+      const selectedTerm = document.getElementById("reportTerm").value;
+      const isSeniorForm = account.grade === "Form 3" || account.grade === "Form 4";
+      const termResults = subjectMarks.filter((item) => item[selectedTerm] !== undefined);
+      const bestSixCard = document.getElementById("bestSixCard");
+
+      bestSixCard.hidden = !isSeniorForm;
+
+      if (isSeniorForm) {
+        const points = termResults
+          .map((item) => gradeFor(item[selectedTerm], account.grade))
+          .sort((a, b) => a - b)
+          .slice(0, 6);
+        document.getElementById("bestSixPoints").textContent =
+          points.length ? points.reduce((total, point) => total + point, 0) : "-";
+      }
+
+      tableBody.innerHTML = termResults.length
+        ? termResults.map((item) => {
+            const mark = item[selectedTerm];
+            return `<tr>
+              <td>${escapeHtml(item.subject)}</td>
+              <td>${mark}</td>
+              <td>${gradeFor(mark, account.grade)}</td>
+            </tr>`;
+          }).join("")
+        : '<tr><td class="empty-row" colspan="3">No marks have been entered for this term</td></tr>';
+    }
+
+    function updateView() {
+      const activeRole = document.querySelector(".role-tab.active").dataset.role;
+      const config = roleConfig[activeRole];
+      const roleName = activeRole.charAt(0).toUpperCase() + activeRole.slice(1);
+
+      title.textContent = isSignIn ? roleName + " Sign In" : config.title;
+      subtitle.textContent = isSignIn
+        ? "Enter your account details to access the portal"
+        : config.subtitle;
+
+      studentIdLabel.textContent = config.idLabel;
+      studentId.placeholder = config.idPlaceholder;
+      gradeLabel.textContent = config.gradeLabel;
+      submitBtn.textContent = isSignIn ? "Sign In" : config.button;
+      studentIdField.className = isSignIn ? "field full" : "field";
+      formStep.textContent = isSignIn ? "ACCOUNT SIGN-IN" : "NEW ACCOUNT";
+
+      firstNameField.hidden = isSignIn;
+      lastNameField.hidden = isSignIn;
+      gradeField.hidden = isSignIn;
+      termsRow.hidden = isSignIn;
+      document.getElementById("firstName").required = !isSignIn;
+      document.getElementById("lastName").required = !isSignIn;
+      grade.required = !isSignIn;
+      termsRow.querySelector("input").required = !isSignIn;
+      emailField.hidden = isSignIn || activeRole === "student";
+      email.required = !isSignIn && activeRole !== "student";
+      passwordLabel.textContent = isSignIn ? "Password" : "Create password";
+      if (isSignIn) {
+        password.removeAttribute("minlength");
+        password.removeAttribute("maxlength");
+        password.placeholder = "Enter your password";
+      } else if (activeRole === "student" || activeRole === "teacher") {
+        password.minLength = 4;
+        password.maxLength = 15;
+        password.placeholder = "4-15 characters";
+      } else {
+        password.minLength = 8;
+        password.removeAttribute("maxlength");
+        password.placeholder = "Minimum 8 characters";
+      }
+      password.autocomplete = isSignIn ? "current-password" : "new-password";
+      signinRow.innerHTML = isSignIn
+        ? 'New here? <button type="button" id="registerBtn">Create an account</button>'
+        : 'Already registered? <button type="button" id="signinBtn">Sign in</button>';
+
+      if (isSignIn) {
+        document.getElementById("registerBtn").addEventListener("click", () => {
+          isSignIn = false;
+          updateView();
+        });
+      } else {
+        document.getElementById("signinBtn").addEventListener("click", () => {
+          isSignIn = true;
+          updateView();
+        });
+      }
+
+      if (!isSignIn) {
+        grade.innerHTML = activeRole === "student"
+          ? '<option value="">Select class</option><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option>'
+          : activeRole === "teacher"
+            ? '<option value="">Select department</option><option>Mathematics</option><option>Sciences</option><option>Humanities</option><option>Languages</option><option>ICT</option><option>Administration</option>'
+            : '<option value="">Select role</option><option>School Administrator</option><option>Academic Administrator</option><option>Admissions Officer</option><option>Bursar</option><option>System Administrator</option>';
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((item) => {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        updateView();
+      });
+    });
+
+    eyeBtn.addEventListener("click", () => {
+      const showing = password.type === "text";
+      password.type = showing ? "password" : "text";
+      eyeBtn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const activeRole = document.querySelector(".role-tab.active").dataset.role;
+      const config = roleConfig[activeRole];
+
+      if (isSignIn) {
+        if (activeRole === "admin") {
+          try {
+            const adminSignIn = await callSupabaseRpc("sign_in_school_account", {
+              p_role: "admin",
+              p_external_id: studentId.value.trim(),
+              p_password: password.value
+            });
+            if (!adminSignIn?.ok) {
+              showToast(adminSignIn?.error || "Incorrect admin password.");
+              return;
+            }
+          } catch (error) {
+            showToast(error.message);
+            return;
+          }
+          openAdminDashboard();
+          showToast("Admin dashboard opened.");
+          return;
+        }
+
+        let account;
+        try {
+          account = await callSupabaseRpc("sign_in_school_account", {
+            p_role: activeRole,
+            p_external_id: studentId.value.trim(),
+            p_password: password.value
+          });
+        } catch (error) {
+          showToast(error.message);
+          return;
+        }
+        if (!account?.ok) {
+          showToast(account?.error || "Incorrect password.");
+          return;
+        }
+        account.id = account.id || studentId.value.trim();
+        account.password = password.value;
+
+        if (activeRole === "student") {
+          openStudentReport(account);
+          showToast("Report card opened.");
+          form.reset();
+        } else if (activeRole === "teacher") {
+          openTeacherPanel(account);
+          showToast("Teacher marks panel opened.");
+          form.reset();
+        } else {
+          showToast("Welcome back, " + account.firstName + ".");
+          form.reset();
+        }
+        return;
+      }
+
+      let registration;
+      try {
+        registration = await callSupabaseRpc("register_school_account", {
+          p_role: activeRole,
+          p_external_id: studentId.value.trim(),
+          p_first_name: document.getElementById("firstName").value.trim(),
+          p_last_name: document.getElementById("lastName").value.trim(),
+          p_email: activeRole === "student" ? "" : email.value.trim(),
+          p_grade: grade.value,
+          p_password: password.value
+        });
+      } catch (error) {
+        showToast(error.message);
+        return;
+      }
+      if (!registration?.ok) {
+        showToast(registration?.error || "Registration failed.");
+        return;
+      }
+
+      showToast(activeRole === "teacher"
+        ? "Registration submitted. A school admin must approve it."
+        : config.title + " submitted successfully.");
+      form.reset();
+    });
+
+    document.querySelector(".text-link").addEventListener("click", () => {
+      showToast("For registration help, contact the school office.");
+    });
+
+    document.getElementById("marksForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const studentIdValue = document.getElementById("marksStudentId").value.trim();
+      const studentClass = document.getElementById("teacherClass").value;
+      const subject = document.getElementById("teacherSubject").value;
+      const selectedTerm = document.getElementById("marksTerm").value;
+      const mark = Number(document.getElementById("subjectMark").value);
+      let student = getAccounts().find((account) =>
+        account.role === "student" &&
+        account.id.toLowerCase() === studentIdValue.toLowerCase()
+      );
+      try {
+        const remoteAccounts = await callSupabaseRpc("list_school_accounts");
+        if (Array.isArray(remoteAccounts)) {
+          student = remoteAccounts
+            .filter((account) => account.role === "student")
+            .find((account) =>
+              account.external_id.toLowerCase() === studentIdValue.toLowerCase()
+            );
+          if (student) {
+            student.id = student.external_id;
+            student.firstName = student.first_name;
+            student.lastName = student.last_name;
+            student.grade = student.grade;
+          }
+        }
+      } catch (error) {
+        showToast("Supabase is unavailable: " + error.message);
+        return;
+      }
+
+      if (!student) {
+        showToast("No registered student was found with that ID.");
+        return;
+      }
+
+      if (student.grade !== studentClass) {
+        showToast("This student is registered in " + student.grade + ".");
+        return;
+      }
+
+      try {
+        const saved = await callSupabaseRpc("save_student_marks", {
+          p_student_id: studentIdValue,
+          p_student_class: studentClass,
+          p_subject: subject,
+          p_term: selectedTerm,
+          p_mark: mark,
+          p_entered_by: "teacher"
+        });
+        if (!saved?.ok) {
+          showToast(saved?.error || "Mark could not be saved.");
+          return;
+        }
+      } catch (error) {
+        showToast(error.message);
+        return;
+      }
+      showToast("Term mark saved for " + student.firstName + " " + student.lastName + ".");
+      document.getElementById("marksForm").reset();
+    });
+
+    document.getElementById("reportTerm").addEventListener("change", () => {
+      const activeAccount = getAccounts().find((account) =>
+        account.role === "student" &&
+        account.id === document.getElementById("reportStudentId").textContent
+      );
+      if (activeAccount) renderStudentReport(activeAccount);
+    });
+
+    document.getElementById("teacherLogoutBtn").addEventListener("click", () => {
+      teacherPanel.hidden = true;
+      formCard.hidden = false;
+      hero.classList.remove("teacher-view");
+      isSignIn = true;
+      updateView();
+      showToast("Signed out of the teacher portal.");
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      adminPanel.hidden = true;
+      formCard.hidden = false;
+      hero.classList.remove("admin-view");
+      isSignIn = true;
+      updateView();
+      showToast("Signed out of the admin dashboard.");
+    });
+
+    document.getElementById("studentLogoutBtn").addEventListener("click", () => {
+      reportPanel.hidden = true;
+      formCard.hidden = false;
+      hero.classList.remove("student-view");
+      isSignIn = true;
+      updateView();
+      showToast("Signed out of the student portal.");
+    });
+
+    document.getElementById("studentExitBtn").addEventListener("click", exitStudentPortal);
+    document.getElementById("studentReportExitBtn").addEventListener("click", exitStudentPortal);
+
+    document.getElementById("dashboardTerm").addEventListener("change", renderAdminDashboard);
+    document.getElementById("resetTermBtn").addEventListener("click", resetSelectedTerm);
+    document.getElementById("resetPortalBtn").addEventListener("click", resetPortalData);
+    document.getElementById("deleteStudentsBtn").addEventListener("click", () => {
+      deleteAccountsByRole("student");
+    });
+    document.getElementById("deleteTeachersBtn").addEventListener("click", () => {
+      deleteAccountsByRole("teacher");
+    });
+
+    requestAccessResetBtn.addEventListener("click", async () => {
+      requestAccessResetBtn.disabled = true;
+      requestAccessResetBtn.textContent = "Sending reset code...";
+      try {
+        const result = await postResetRequest("/api/reset/request", {});
+        adminPasswordResetForm.hidden = false;
+        accessResetCodeInput.value = "";
+        newSharedAccessPasswordInput.value = "";
+        confirmNewSharedAccessPasswordInput.value = "";
+        accessResetCodeInput.focus();
+        showToast(result.message);
+      } catch (error) {
+        showToast(error.message);
+      } finally {
+        requestAccessResetBtn.disabled = false;
+        requestAccessResetBtn.textContent = "Send reset code";
+      }
+    });
+
+    adminPasswordResetForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const code = accessResetCodeInput.value.trim();
+      const newPassword = newSharedAccessPasswordInput.value;
+
+      if (!/^\d{6}$/.test(code)) {
+        showToast("Enter the 6-digit reset code.");
+        return;
+      }
+      if (newPassword.length < 8 || newPassword.length > 64) {
+        showToast("The new shared password must be 8-64 characters.");
+        return;
+      }
+      if (newPassword !== confirmNewSharedAccessPasswordInput.value) {
+        showToast("The new passwords do not match.");
+        return;
+      }
+
+      const confirmButton = document.getElementById("confirmAccessResetBtn");
+      confirmButton.disabled = true;
+      confirmButton.textContent = "Verifying code...";
+      try {
+        const result = await postResetRequest("/api/reset/confirm", { code });
+        try {
+          localStorage.setItem(sharedPasswordKey, newPassword);
+        } catch {
+          showToast("The reset code was verified, but this browser could not save the new password.");
+          return;
+        }
+        adminPasswordResetForm.reset();
+        adminPasswordResetForm.hidden = true;
+        showToast("Shared access password changed in this browser.");
+      } catch (error) {
+        showToast(error.message);
+      } finally {
+        confirmButton.disabled = false;
+        confirmButton.textContent = "Verify code and change password";
+      }
+    });
+
+    adminPanel.addEventListener("click", async (event) => {
+      const button = event.target.closest("[data-action]");
+      if (!button) return;
+
+      if (button.dataset.action === "delete-student") {
+        deleteStudentAndMarks(button.dataset.accountId);
+        return;
+      }
+
+      if (button.dataset.action === "delete-teacher") {
+        if (!window.confirm("Delete this teacher account? This cannot be undone.")) return;
+        try {
+          const result = await callSupabaseRpc("delete_school_account", {
+            p_role: "teacher",
+            p_external_id: button.dataset.accountId
+          });
+          if (!result?.ok) {
+            showToast(result?.error || "Teacher could not be deleted.");
+            return;
+          }
+        } catch (error) {
+          showToast(error.message);
+          return;
+        }
+        const accounts = getAccounts();
+        saveAccounts(accounts.filter((item) =>
+          !(item.role === "teacher" && item.id === button.dataset.accountId)
+        ));
+        renderAdminDashboard();
+        showToast("Teacher account deleted.");
+        return;
+      }
+
+      if (button.dataset.action !== "approve" && button.dataset.action !== "reject") return;
+      const status = button.dataset.action === "approve" ? "approved" : "rejected";
+      try {
+        const result = await callSupabaseRpc("set_teacher_status", {
+          p_external_id: button.dataset.accountId,
+          p_status: status
+        });
+        if (!result?.ok) {
+          showToast(result?.error || "Teacher status could not be updated.");
+          return;
+        }
+      } catch (error) {
+        showToast(error.message);
+        return;
+      }
+      renderAdminDashboard();
+      showToast(status === "approved"
+        ? "Teacher registration approved."
+        : "Teacher registration rejected.");
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 3500);
+    }
+
+    async function postResetRequest(path, payload) {
+      let response;
+      try {
+        response = await fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch {
+        throw new Error("Reset email server is unavailable. Start portal-server.ps1 and open http://127.0.0.1:8765/.");
+      }
+
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("The reset server returned an invalid response.");
+      }
+      if (!response.ok) {
+        throw new Error(result.error || "The reset request failed.");
+      }
+      return result;
+    }
+
+    updateView();
+  </script>
+</body>
+</html>
