@@ -200,69 +200,12 @@
       height: 100%;
     }
 
-    .walker {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .intro-card.animation-started .walker {
-      animation: walkAcross 2.7s cubic-bezier(.45, 0, .55, 1) forwards;
-    }
-
-    .walk-leg-back {
-      transform-box: view-box;
-      transform-origin: 66px 101px;
-    }
-
-    .intro-card.animation-started .walk-leg-back {
-      animation: limbSwing .45s ease-in-out 0s 6 forwards;
-    }
-
-    .walk-leg-front {
-      transform-box: view-box;
-      transform-origin: 82px 101px;
-    }
-
-    .intro-card.animation-started .walk-leg-front {
-      animation: limbSwing .45s ease-in-out .15s 6 forwards;
-    }
-
-    .walk-arm-back,
-    .walk-arm-front {
-      transform-box: view-box;
-    }
-
-    .walk-arm-back {
-      transform-origin: 61px 68px;
-    }
-
-    .intro-card.animation-started .walk-arm-back {
-      animation: limbSwing .45s ease-in-out .15s 6 forwards;
-    }
-
-    .walk-arm-front {
-      transform-origin: 87px 68px;
-    }
-
-    .intro-card.animation-started .walk-arm-front {
-      animation: limbSwing .45s ease-in-out 0s 6 forwards;
-    }
-
-    .bag-carrier {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .intro-card.animation-started .bag-carrier {
-      animation: walkAcross 2.7s cubic-bezier(.45, 0, .55, 1) forwards;
-    }
-
     .bag-drop {
       transform: translateY(0);
     }
 
     .intro-card.animation-started .bag-drop {
-      animation: dropBag .55s cubic-bezier(.3, .7, .4, 1.2) 2.65s forwards;
+      animation: dropBag .55s cubic-bezier(.3, .7, .4, 1.2) .4s forwards;
     }
 
     .bag-shake {
@@ -271,28 +214,7 @@
     }
 
     .intro-card.animation-started .bag-shake {
-      animation: shakeBag .55s ease-in-out 3.2s 3;
-    }
-
-    .walker-shadow {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .intro-card.animation-started .walker-shadow {
-      animation: walkAcross 2.7s cubic-bezier(.45, 0, .55, 1) forwards;
-    }
-
-    @keyframes walkAcross {
-      0% { transform: translateX(-8px); }
-      72% { transform: translateX(178px); }
-      82%, 100% { transform: translateX(190px); }
-    }
-
-    @keyframes limbSwing {
-      0% { transform: rotate(-14deg); }
-      50% { transform: rotate(14deg); }
-      100% { transform: rotate(0); }
+      animation: shakeBag .55s ease-in-out .95s 3;
     }
 
     @keyframes dropBag {
@@ -1003,6 +925,11 @@
       margin: 20px 0;
     }
 
+    .class-enrollment-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 10px 0 18px;
+    }
+
     .admin-performance {
       display: flex;
       align-items: center;
@@ -1213,7 +1140,7 @@
 
     .student-info {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 10px;
       margin: 18px 0;
     }
@@ -1529,6 +1456,10 @@
         grid-template-columns: repeat(3, minmax(90px, 1fr));
         overflow-x: auto;
       }
+      .class-enrollment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        overflow: visible;
+      }
       .form-heading h2 { font-size: 23px; }
     }
 
@@ -1579,24 +1510,14 @@
       <div class="animation-stage" aria-hidden="true">
         <svg viewBox="0 0 500 190" role="presentation">
           <defs>
-            <linearGradient id="uniformGradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#27865e"/>
-              <stop offset="1" stop-color="#12583d"/>
-            </linearGradient>
-            <linearGradient id="skinGradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#d69670"/>
-              <stop offset="1" stop-color="#a96243"/>
-            </linearGradient>
             <linearGradient id="bagGradient" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="#e4a948"/>
               <stop offset="1" stop-color="#b97522"/>
             </linearGradient>
           </defs>
           <path d="M25 168H475" stroke="#cbdcd1" stroke-width="3" stroke-linecap="round"/>
-          <g class="walker-shadow">
-            <ellipse cx="76" cy="166" rx="38" ry="5" fill="#103c2c" opacity=".14"/>
-          </g>
-          <g class="bag-carrier">
+          <ellipse cx="250" cy="166" rx="22" ry="3" fill="#103c2c" opacity=".14"/>
+          <g transform="translate(220 0)">
             <g class="bag-drop">
               <g class="bag-shake">
                 <path d="M13 82Q13 75 20 75H39Q47 75 47 83V110Q47 114 43 114H17Q13 114 13 110Z" fill="url(#bagGradient)" stroke="#9e671f" stroke-width="2"/>
@@ -1606,46 +1527,6 @@
                 <path d="M15 83L19 83M43 83L46 83" stroke="#f5d395" stroke-width="2"/>
                 <circle cx="30" cy="106" r="1.5" fill="#fff1d2"/>
               </g>
-            </g>
-          </g>
-          <g class="walker">
-            <g class="walk-leg-back">
-              <path d="M66 101L57 132L47 156" fill="none" stroke="#263b32" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M47 155Q42 159 37 162Q35 165 40 166H56Q60 164 56 160L51 155Z" fill="#f3f4ea" stroke="#153c2c" stroke-width="2"/>
-              <path d="M38 163H57" stroke="#18704a" stroke-width="2.5" stroke-linecap="round"/>
-            </g>
-            <g class="walk-arm-back">
-              <path d="M62 66L53 82" fill="none" stroke="#15583b" stroke-width="11" stroke-linecap="round"/>
-              <path d="M53 82L50 93L57 102" fill="none" stroke="url(#skinGradient)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="57" cy="103" r="4" fill="#b9774f"/>
-            </g>
-            <path d="M62 65Q74 58 87 65L97 103Q76 112 52 103Z" fill="url(#uniformGradient)" stroke="#124b35" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M67 63L74 73L82 63L86 71L80 99H68L62 71Z" fill="#f5f2e7" stroke="#d9e0d5" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M72 73L77 73L79 91L75 96L70 91Z" fill="#c98a31"/>
-            <path d="M63 70L70 76L66 82L60 75M85 70L79 76L83 82L89 75" fill="#1e754f" stroke="#d4e9dc" stroke-width="1.5" stroke-linejoin="round"/>
-            <circle cx="87" cy="91" r="2" fill="#f0cf83"/>
-            <circle cx="87" cy="99" r="2" fill="#f0cf83"/>
-            <path d="M67 102H84" stroke="#d7e8dc" stroke-width="2" stroke-linecap="round"/>
-            <path d="M68 57Q74 62 81 57L82 66Q74 71 67 66Z" fill="url(#skinGradient)"/>
-            <path d="M74 25C84 25 91 33 90 43L88 49Q86 59 75 60Q64 59 61 49L59 42Q58 28 70 25Z" fill="url(#skinGradient)" stroke="#92583e" stroke-width="1.2"/>
-            <path d="M59 42Q57 28 68 23Q82 19 89 29Q93 35 89 44L85 39Q79 41 73 37Q68 35 64 39L62 46Z" fill="#30231f"/>
-            <path d="M63 35Q69 23 82 26" fill="none" stroke="#49322a" stroke-width="3" stroke-linecap="round"/>
-            <path d="M66 43Q69 41 72 43M78 43Q81 41 84 43" fill="none" stroke="#50352b" stroke-width="1.5" stroke-linecap="round"/>
-            <ellipse cx="69" cy="46" rx="1.5" ry="2" fill="#332820"/>
-            <ellipse cx="81" cy="46" rx="1.5" ry="2" fill="#332820"/>
-            <path d="M74 46L72 50L75 51" fill="none" stroke="#92583e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M70 54Q75 58 80 53" fill="none" stroke="#743b32" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="64" cy="50" r="2.5" fill="#de8f7c" opacity=".45"/>
-            <circle cx="85" cy="50" r="2.5" fill="#de8f7c" opacity=".45"/>
-            <g class="walk-arm-front">
-              <path d="M88 66L97 82" fill="none" stroke="#15583b" stroke-width="11" stroke-linecap="round"/>
-              <path d="M97 82L101 93L94 102" fill="none" stroke="url(#skinGradient)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="94" cy="103" r="4" fill="#b9774f"/>
-            </g>
-            <g class="walk-leg-front">
-              <path d="M82 101L91 132L103 156" fill="none" stroke="#263b32" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M103 155Q108 159 114 162Q117 165 112 166H97Q93 164 97 160L100 155Z" fill="#f3f4ea" stroke="#153c2c" stroke-width="2"/>
-              <path d="M96 163H115" stroke="#18704a" stroke-width="2.5" stroke-linecap="round"/>
             </g>
           </g>
         </svg>
@@ -1818,6 +1699,16 @@
             <div class="summary-card"><strong id="teacherCount">0</strong><span>Approved teachers</span></div>
           </div>
 
+          <section class="admin-section" aria-labelledby="classEnrollmentTitle">
+            <h3 id="classEnrollmentTitle">Students Registered by Class</h3>
+            <div class="admin-summary class-enrollment-grid">
+              <div class="summary-card"><strong id="form1StudentCount">0</strong><span>Form 1 students</span></div>
+              <div class="summary-card"><strong id="form2StudentCount">0</strong><span>Form 2 students</span></div>
+              <div class="summary-card"><strong id="form3StudentCount">0</strong><span>Form 3 students</span></div>
+              <div class="summary-card"><strong id="form4StudentCount">0</strong><span>Form 4 students</span></div>
+            </div>
+          </section>
+
           <section class="admin-performance" aria-live="polite">
             <div>
               <h3>Best Performing Class</h3>
@@ -1960,6 +1851,7 @@
             <div><span>Student</span><strong id="reportStudentName">-</strong></div>
             <div><span>Student ID</span><strong id="reportStudentId">-</strong></div>
             <div><span>Class</span><strong id="reportClass">-</strong></div>
+            <div><span>Class Position</span><strong id="reportPosition">Calculating...</strong></div>
             <div>
               <span>Term</span>
               <strong>
@@ -2024,6 +1916,7 @@
       const actionMap = {
         register_school_account: "register",
         sign_in_school_account: "sign-in",
+        get_class_position: "class-position",
         save_student_marks: "save-marks",
         list_school_accounts: "list-accounts",
         list_student_marks: "list-marks",
@@ -2064,6 +1957,9 @@
           params.externalId = currentTeacherId;
           params.password = currentTeacherPassword;
         }
+      } else if (action === "class-position") {
+        params.studentId = currentStudentId;
+        params.password = currentStudentPassword;
       } else if (
         action === "delete-account" ||
         action === "set-teacher-status" ||
@@ -2345,7 +2241,6 @@
           });
         }, 650);
       });
-      window.setTimeout(revealIntroChoices, 4900);
     }
 
     let powerStarted = false;
@@ -2364,7 +2259,7 @@
         introCard.hidden = false;
         introCard.classList.add("animation-started");
         startWelcomeSequence();
-        window.setTimeout(revealIntroChoices, 250);
+        window.setTimeout(revealIntroChoices, 2700);
       }, 300);
     }
     powerSwitch.addEventListener("click", activatePortalSwitch);
@@ -2602,6 +2497,10 @@
       document.getElementById("studentCount").textContent = students.length;
       document.getElementById("pendingCount").textContent = pendingTeachers.length;
       document.getElementById("teacherCount").textContent = approvedTeachers.length;
+      ["Form 1", "Form 2", "Form 3", "Form 4"].forEach((className, index) => {
+        const classCount = students.filter((account) => account.grade === className).length;
+        document.getElementById("form" + (index + 1) + "StudentCount").textContent = classCount;
+      });
 
       const selectedTerm = document.getElementById("dashboardTerm").value;
       const classTotals = {};
@@ -2704,6 +2603,11 @@
         account.firstName + " " + account.lastName;
       document.getElementById("reportStudentId").textContent = account.id;
       document.getElementById("reportClass").textContent = account.grade;
+      document.getElementById("reportPosition").textContent = "Calculating...";
+      await refreshStudentReport(account);
+    }
+
+    async function refreshStudentReport(account) {
       try {
         const remoteMarks = await callSupabaseRpc("list_student_marks");
         if (Array.isArray(remoteMarks)) {
@@ -2723,9 +2627,22 @@
           saveMarks([...grouped.values()]);
         }
       } catch (error) {
-        showToast("Showing available report data: " + error.message);
+        showToast("Could not load report marks: " + error.message);
       }
       renderStudentReport(account);
+
+      try {
+        const position = await callSupabaseRpc("get_class_position", {
+          p_term: document.getElementById("reportTerm").value
+        });
+        const positionLabel = position?.position
+          ? position.position + " of " + position.class_size
+          : "Not ranked yet (" + (position?.class_size || 0) + " students)";
+        document.getElementById("reportPosition").textContent = positionLabel;
+      } catch (error) {
+        document.getElementById("reportPosition").textContent = "Unavailable";
+        showToast("Could not calculate class position: " + error.message);
+      }
     }
 
     function gradeFor(mark, studentClass) {
@@ -3029,11 +2946,13 @@
     });
 
     document.getElementById("reportTerm").addEventListener("change", () => {
-      const activeAccount = getAccounts().find((account) =>
-        account.role === "student" &&
-        account.id === document.getElementById("reportStudentId").textContent
-      );
-      if (activeAccount) renderStudentReport(activeAccount);
+      const activeAccount = {
+        id: document.getElementById("reportStudentId").textContent,
+        firstName: document.getElementById("reportStudentName").textContent,
+        lastName: "",
+        grade: document.getElementById("reportClass").textContent
+      };
+      if (activeAccount.id && activeAccount.id !== "-") refreshStudentReport(activeAccount);
     });
 
     document.getElementById("teacherLogoutBtn").addEventListener("click", () => {
