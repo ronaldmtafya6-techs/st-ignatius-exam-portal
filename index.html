@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>ST IGNATIUS OF LOYOLA | School Portal</title>
+  <title>ST IGNATIUS EXAMINATION PORTAL</title>
   <style>
     :root {
       --green-900: #103c2c;
@@ -1566,6 +1566,9 @@
       .form-options { align-items: flex-start; }
       .toast { left: 14px; right: 14px; bottom: 14px; max-width: none; }
     }
+    .footer { 
+      background-color:Transparent
+    }
   </style>
 </head>
 <body>
@@ -1864,7 +1867,7 @@
             <h3>Teacher Approvals</h3>
             <div class="admin-table-wrap">
               <table class="admin-table">
-                <thead><tr><th>TEACHER ID</th><th>Name</th><th>Department</th><th>Status / Action</th></tr></thead>
+                <thead><tr><th>Teacher's ID</th><th>Name</th><th>Department</th><th>Status</th></tr></thead>
                 <tbody id="teacherTable"></tbody>
               </table>
             </div>
@@ -1874,7 +1877,7 @@
         <article class="teacher-panel" id="teacherPanel" hidden>
           <div class="report-header">
             <div>
-              <h2>Teacher Marks Entry</h2>
+              <h2>Teacher's Mark Entry</h2>
               <p id="teacherWelcome">Enter student marks for Terms 1–3</p>
             </div>
             <button class="logout-btn" id="teacherLogoutBtn" type="button">Sign out</button>
@@ -1895,17 +1898,17 @@
               <label for="teacherSubject">Subject</label>
               <select id="teacherSubject" required>
                 <option value="">Select subject</option>
-                <option>English</option>
-                <option>Mathematics</option>
-                <option>Physics</option>
-                <option>Chemistry</option>
+                <option>Agriculture</option></option>
                 <option>Biology</option>
-                <option>History</option>
-                <option>Geography</option>
-                <option>Agriculture</option>
-                <option>Social Studies</option>
-                <option>Bible knowledge</option>
+                <option>Bible Knowledge</option>
+                <option>Chemistry</option>
+                <option>English</option>
                 <option>French</option>
+                <option>Geography</option>
+                <option>History</option>
+                <option>Mathematics</option>
+                <option>Social Studies</option>
+                <option>Physics</option>
               </select>
             </div>
             <div class="field full">
@@ -1966,7 +1969,7 @@
           <div class="report-table-wrap">
             <table class="report-table">
               <thead>
-                <tr><th>Subject</th><th>Mark</th><th>Grade / Points</th></tr>
+                <tr><th>Subject</th><th>Mark</th><th>Grade</th></tr>
               </thead>
               <tbody id="reportTableBody"></tbody>
             </table>
@@ -1977,6 +1980,8 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="footer">&copy;2026-2027 Academic Year St Ignatius of loyola sec school.All Right Reserved<hr/>
+    developed by RONALD RONNEX</div>
 
   <script>
     (function () {
@@ -2155,16 +2160,16 @@
     const roleConfig = {
       student: {
         title: "Student Registration",
-        subtitle: "Create a student account to begin enrollment",
+        subtitle: "Create a student account to continue",
         idLabel: "Student ID",
         idPlaceholder: "IG/F4/001",
         gradeLabel: "Class / Grade",
         button: "Create Student Account"
       },
       teacher: {
-        title: "Teacher Registration",
+        title: "Teacher's Registration",
         subtitle: "Create a staff account for teaching services",
-        idLabel: "Teacher ID",
+        idLabel: "Teacher's ID",
         idPlaceholder: "IG/STF/001",
         gradeLabel: "Department",
         button: "Create Teacher Account"
@@ -3050,8 +3055,8 @@
         grade.innerHTML = activeRole === "student"
           ? '<option value="">Select class</option><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option>'
           : activeRole === "teacher"
-            ? '<option value="">Select department</option><option>Mathematics</option><option>Sciences</option><option>Humanities</option><option>Languages</option><option>ICT</option><option>Administration</option>'
-            : '<option value="">Select role</option><option>School Administrator</option><option>Academic Administrator</option><option>Admissions Officer</option><option>Bursar</option><option>System Administrator</option>';
+            ? '<option value="">Select department</option><option>SCIENCES</option><option>HUMANITIES</option><option>LANGUAGES</option><option>ACADEMIC ADMINISTRATOR'
+            : '<option value="">Select role</option><option>Academic Administrator</option>';
       }
     }
 
