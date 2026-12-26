@@ -1681,13 +1681,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
           <span>Profiles</span>
         </button>
-        <button class="nav-item" type="button" aria-label="Documents">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v5h5M9 12h7M9 16h7"/></svg>
-          <span>Documents</span>
-        </button>
         <button class="nav-item" type="button" aria-label="Help">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-1 .5-1 1.2-1 2.2M12 17h.01"/></svg>
-          <span>Help</span>
+          <span>Help?</span>
         </button>
       </nav>
 
@@ -1701,10 +1697,10 @@
 
     <main class="main">
       <header class="topbar">
-        <div class="topbar-title">Examination Portal</div>
+        <div class="topbar-title">EXAMINATION PORTAL</div>
         <div class="topbar-actions">
           <button class="text-link" id="changePortalBtn" type="button">Change portal</button>
-          <div class="secure"><span class="secure-dot"></span><span>Live Portal</span></div>
+          <div class="secure"><span class="secure-dot"></span><span>ACTIVE</span></div>
         </div>
       </header>
 
@@ -1763,11 +1759,11 @@
             <div class="form-options" id="termsRow">
               <label class="check">
                 <input type="checkbox" required>
-                <span>I agree to the school terms</span>
+                <span>I agree to the school portal terms</span>
               </label>
-              <button class="text-link" type="button">Need help?</button>
+              <button class="text-link" type="button">failing to register Need help?</button>
             </div>
-            <button class="submit-btn" type="submit">Create Student Account</button>
+            <button class="submit-btn" type="submit">Create Account</button>
             <div class="signin-row" id="signinRow">Already registered? <button type="button" id="signinBtn">Sign in</button></div>
             <div class="signin-row student-exit-row">
               <button class="exit-btn" id="studentExitBtn" type="button">Exit Portal</button>
@@ -1779,7 +1775,6 @@
           <div class="admin-header">
             <div>
               <h2>Admin Dashboard</h2>
-              <p>Review registrations, results, and school accounts stored in this browser</p>
             </div>
             <button class="logout-btn" id="logoutBtn" type="button">Sign out</button>
           </div>
@@ -1980,7 +1975,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="footer"><p style="background-color:transparent;text-align:center"> &copy; 2026/27 Academic Year St Ignatius of loyola sec school. All Rights Reserved</p><hr/>
    <p style="text-align:center;background-color:transparent"> DEVELOPED BY RONALD RONNEX</p></div>
-  <div class="marquee"><p><marquee>For help contact the school office or Teacher in charge for the examinations, About the developer Facebook: <b>RONALD RONNEX</b>| <i>🌐 ronaldronnextechs.com</i> | <i>📧 ronaldmtafya6@gmail.com</i> | 📞 <u>+265990381488 | +265894608748</u></marquee></p></div>
+  
   <script>
     (function () {
       var flexProbe = document.createElement("div");
@@ -2352,14 +2347,14 @@
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function startWelcomeSequence() {
       if (reducedMotion) {
-        typingGreeting.textContent = "Welcome to";
+        typingGreeting.textContent = "WELCOME TO";
         introSchoolName.textContent = welcomeText;
         greetingCursor.hidden = true;
         revealIntroChoices();
         return;
       }
 
-      typeText(typingGreeting, "Hi", 105, () => {
+      typeText(typingGreeting, "HELLO DEAR USER...", 105, () => {
         window.setTimeout(() => {
           eraseText(typingGreeting, 75, () => {
             window.setTimeout(() => {
@@ -2424,9 +2419,9 @@
           showToast("This browser blocked password storage. Enable website storage and try again.");
           return;
         }
-        showToast("Demo access password created for this browser.");
+        showToast("Local access password created for this browser.");
       } else if (sharedPasswordInput.value !== savedPassword) {
-        showToast("Incorrect shared access password.");
+        showToast("Incorrect password.");
         return;
       }
 
